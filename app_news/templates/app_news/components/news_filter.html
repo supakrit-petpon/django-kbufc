@@ -1,0 +1,19 @@
+<section class="py-2 px-5">
+    {% comment %} filter-section {% endcomment %}
+        <nav class="navbar navbar-expand-sm navbar-expand-md navbar-expand-lg navbar-light bg-light p-0 mt-3 ">
+            <div class="container-fluid p-0 bg-white">
+                <div class="navbar-nav position-relative">
+                    <span class="me-4"><a class="nav-link p-0 {% if request.path == '/news/'%} active {% endif %}" aria-current="page" href="{% url "news" %}">ALL NEWS</a></span>
+                    {% for value, label in news_team_type %}
+                    <span class="me-4">
+                        <a class="nav-link p-0 {% if request.path == '/news/'|add:value|add:'/'%} active {% endif %}" 
+                            aria-current="page" href="{% url value %}">{{label}}
+                        </a>
+                    </span>
+                    {% endfor %}
+                </div>
+            </div>
+        </nav>
+        {% comment %} filter-section -->end {% endcomment %}
+</section>
+

@@ -1,0 +1,36 @@
+{% extends 'app_general/components/base.html' %}
+{% load static %}
+{% load short_time %}
+{% block site_title %}LASTEST NEWS{% endblock %}
+{% block content %}
+{% include "app_news/components/news_filter.html" with news_team_type=news_team_type %}
+<section class="content-section py-5 px-5">
+    <div class="content-container">
+        {% if news_list.count > 0 or news_list is not None%}
+        <div class="row row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            {% for news in news_list %}
+                <div class="col col-card col-md-3 d-flex">
+                    <a href="#" class="text-decoration-none">
+                        <div class="card h-100 border-0 overflow-hidden">
+                            <img src="{% static news.image %}" class="card-img-top" alt="{{news.description}}">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title card-items-title">{{news.title}}</h5>
+                                <p class="card-text card-items-sub_title">{{news.sub_title}}</p>
+                                <p class="card-text mt-auto">
+                                    <span class="card-stat-text">{{ news.created_at|short_timesince }}</span>
+                                    <span class="card-stat-text">|</span>
+                                    <span class="card-stat-text">news</span>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>   
+    </div> <!-- row -->
+        {% else %}
+        <p>Nothings news right now...</p>
+        {% endif %}
+        
+</section>
+{% endblock  %}

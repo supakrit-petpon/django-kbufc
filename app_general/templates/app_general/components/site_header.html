@@ -1,11 +1,26 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-  <div class="container">
-    <ul class="nav me-auto">
-      {% comment %} <li class="nav-item"><a class="nav-link active" href="#"></a></li> {% endcomment %}
-      <li class="nav-item"><a class="nav-link" href="#">NEWS</a></li>
-      <li class="nav-item"><a class="nav-link" href="#">FIXTURES</a></li>
-      <li class="nav-item"><a class="nav-link" href="#">TEAMS</a></li>
-      <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
-    </ul>
-  </div>
-</nav>
+{% load static %}
+<header id="primary-header"class="primary-header d-flex justify-content-center">
+  <span class="primary-header-items p-2 m-0">
+    <img src="{% static "app_general/SUWANDEE.png" %}" class="p-1">
+  </span>
+  <span class="primary-header-items p-2 m-0">
+    <img src="{% static "app_general/grandsport-logo-white.png" %}">
+  </span>
+</header>
+<header class="secondary-header d-flex justify-content-start h-75">
+  <a class="secondary-header-items d-flex align-items-center" href="{% url "home" %}">
+    <img src="{% static "app_general/kbu-logo.png" %}">
+  </a>
+  <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0" href="{% url "news" %}">
+    <span class="nav-item {% if request.path == '/news/' or request.path == '/news/men/' or request.path == '/news/woman/' %}active{% endif %}">NEWS</span>
+  </a>
+  <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0">
+    <span class="nav-item">FIXTURES</span>
+  </a>
+  <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0">
+    <span class="nav-item">TEAMS</span>
+  </a>
+  <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0">
+    <span class="nav-item">ABOUT</span>
+  </a>
+</header>

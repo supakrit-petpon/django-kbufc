@@ -1,13 +1,16 @@
+{% load static %}
 <footer class="site-footer">
-  <h5>ติดตามความเคลื่อนไหวและโปรโมชันได้ที่</h5>
-  <p>
-    <a href="#">Facebook</a>
-    <a href="#">Twiiter</a>
-    <a href="#">Instagram</a>
-  </p>
-  <p>
-    <a href="{% url "change_theme" %}?theme=default">Default Theme</a>
-    <a href="{% url "change_theme" %}?theme=dark">Dark Theme</a>
-  </p>
-  <p class="site-footer-copyright">Copyright 2021-2022 Junraider. All right reserved.</p>
+  <p class="site-footer-title">Following By</p>
+    <div class="social-icons mb-4 mt-2">
+      <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
+      <img src="{% static "app_general/fb-icon.png" %}" alt="kbufc-facebook-page">
+      </a>
+      <a href="https://www.instagram.com/kbufc_official/">
+        <img src="{% static "app_general/ig-icon.png" %}" alt="kbufc-instagram">
+      </a>
+      <a href="https://www.tiktok.com/@kbufc">
+        <img src="{% static "app_general/tiktok.png.png" %}" alt="kbufc-tiktok">
+      </a>
+    </div>
+  <p class="site-footer-copyright">© 2025 Kasem Bundit University FC. All right reserved.</p>
 </footer>
