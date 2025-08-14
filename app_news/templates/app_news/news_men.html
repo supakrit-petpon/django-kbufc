@@ -1,7 +1,13 @@
 {% extends 'app_general/components/base.html' %}
 {% load static %}
 {% load short_time %}
-{% block site_title %}LASTEST NEWS{% endblock %}
+{% block site_title %}
+    {% for team_type in news_team_type %}
+        {% if team_type.0 == news_list.0.news_team_type %}
+            {{team_type.1}} NEWS
+        {% endif %}
+    {% endfor %}
+{% endblock %}
 {% block content %}
 {% include "app_news/components/news_filter.html" with news_team_type=news_team_type %}
 <section class="content-section py-5 px-5">

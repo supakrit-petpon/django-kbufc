@@ -2,11 +2,11 @@
     <nav class="navbar navbar-light bg-light p-0 mt-3 bg-white">
         <div class="navbar-nav position-relative flex-row flex-wrap">
             <span class="me-4">
-                <a class="nav-link p-0 {% if request.path == '/news/' %} active {% endif %}" aria-current="page" href="{% url "news" %}">ALL NEWS</a>
+                <a class="nav-link p-0 {% if request.path == '/news/' %}active{% else %}disable{% endif %}" aria-current="page" href="{% url "news" %}">ALL NEWS</a>
             </span>
             {% for value, label in news_team_type %}
             <span class="me-4">
-                <a class="nav-link p-0 {% if request.path == '/news/'|add:value|add:'/' %} active {% endif %}" 
+                <a class="nav-link p-0 {% if request.path == '/news/'|add:value|add:'/' %}active{% else %}disable{% endif %}" 
                     aria-current="page" href="{% url value %}">{{label}}
                 </a>
             </span>

@@ -3,7 +3,7 @@ from django.db import models
 # Create your models here.
 class News(models.Model):
     TEAM_TYPE = [
-        ('men', 'MENS'),
+        ('men', 'MEN'),
         ('woman', 'WOMAN'),
     ]
 

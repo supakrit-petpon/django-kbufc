@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
     'app_general.apps.AppGeneralConfig',
     'app_news.apps.AppNewsConfig',
+    'app_competitions.apps.AppCompetitionsConfig'
 ]
 
 MIDDLEWARE = [
