@@ -12,7 +12,7 @@
     <img src="{% static "app_general/kbu-logo.png" %}">
   </a>
   <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0" href="{% url "news" %}">
-    <span class="nav-item {% if request.path == '/news/' or request.path == '/news/men/' or request.path == '/news/woman/' %}active{% endif %}">NEWS</span>
+    <span class="nav-item {% if '/news/' in request.path %}active{% endif %}">NEWS</span>
   </a>
   <a class="secondary-header-items d-flex align-items-center py-3 px-2 m-0">
     <span class="nav-item">FIXTURES</span>

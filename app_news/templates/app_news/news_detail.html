@@ -1,0 +1,34 @@
+{% extends 'app_general/components/base.html' %}
+{% load static %}
+{% load short_time %}
+{% block site_title %}{{news.title}}{% endblock %}
+{% block content %}
+<section class="banner row-col-1 align-content-end" style="--bg-url: url('{% static news.image %}');">
+    <div class="gradient ps-5">
+        <h2 class="item-title news-item m-0">NEWS</h2>
+        <h1 class="item-title news-item m-0">{{news.title}}</h1>
+    </div>
+</section>
+<section class="content-container content-container-narrow mt-3">
+    <div class="content-panel-section d-flex justify-content-between">
+        <div class="content-panel-left-container align-content-center">
+            <p class="d-inline-block m-0">
+                <img src="{% static "app_general/kbu-logo.png" %}" class="news-author-img me-1">
+            </p>
+            <p class="news-author-text d-inline-block m-0">by KBUFC</p>
+        </div>
+        <div class="content-panel-right-container align-content-center">
+            <p class="news-author-text m-0">{{ news.created_at|date:"l d F Y H:i" }}</p>
+        </div>
+    </div>    
+    <hr class="solid">
+</section>
+
+<section class="content-section content-section-single content-section-news bg-white">   
+    <div class="content-container content-container-narrow">
+        <p class="heading">{{news.title}}</p>
+        <p class="paragraph">{{news.sub_title}}</p>
+        <p class="paragraph">{{news.description}}</p>
+    </div>
+</section>
+{% endblock %}
