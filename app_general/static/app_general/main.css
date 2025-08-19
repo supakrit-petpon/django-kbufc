@@ -341,8 +341,8 @@ a.nav-link.active::after {
     /* padding: 120px 16px; */
     z-index: -1;
 }
-.col{
-    max-width: 1200px;
+.col-card{
+    max-width: auto;
     min-width: 300px;
     min-height: 450px;
     border: none;
@@ -363,7 +363,6 @@ a.nav-link.active::after {
     border-radius: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
-
 }
 .card:hover{
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
@@ -388,8 +387,12 @@ a.nav-link.active::after {
 .card-img-top{
     max-height: 200px;
     object-fit: cover;
-
+    transition: transform 1s;
 }
+.card:hover .card-img-top{
+    transform: scale(1.05);
+}
+
 .right-container-news a span::after{
     content: '';
     height: 1px;

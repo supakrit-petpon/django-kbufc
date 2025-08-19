@@ -35,6 +35,8 @@ ALLOWED_HOSTS = [production_host] if production_host is not None else ["127.0.0.
 # Application definition
 
 INSTALLED_APPS = [
+    # "jet",
+     "nested_admin",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -44,7 +46,9 @@ INSTALLED_APPS = [
 
     'app_general.apps.AppGeneralConfig',
     'app_news.apps.AppNewsConfig',
-    'app_competitions.apps.AppCompetitionsConfig'
+    'app_competitions.apps.AppCompetitionsConfig',
+    'app_teams.apps.AppTeamsConfig',
+    'app_matchs.apps.AppMatchsConfig',
 ]
 
 MIDDLEWARE = [
@@ -114,7 +118,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en'
+LANGUAGE_CODE = 'th'
 
 TIME_ZONE = 'Asia/Bangkok'
 

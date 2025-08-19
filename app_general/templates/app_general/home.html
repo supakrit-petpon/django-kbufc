@@ -8,7 +8,7 @@
     <h3 class="item-title">SEE YOU SOON ON 2025/2026</h3>
 </section>
 <section class="content-section py-5 px-5">
-    <div class="content-container">
+    <div class="content-container m-auto">
         <div class="news-grid-title d-flex justify-content-between align-items-end-0 mb-3">
             <div class="left-container">
                 <h3 class="content-title m-0">ALL NEWS</h3>
@@ -20,9 +20,9 @@
             </div>
         </div>
         {% if news_list.count > 0 or news_list is not None%}
-        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        <div class="row row-xs-cols-1 row-sm-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
             {% for news in news_list %}
-                <div class="col col-card col-md-3 d-flex">
+                <div class="col col-card">
                     <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
                         <div class="card h-100 border-0 overflow-hidden">
                             <img src="{% static news.image %}" class="card-img-top" alt="{{news.description}}">
