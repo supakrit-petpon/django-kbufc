@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from app_competitions.forms import CompetitionSeasonInlineFormset, CompetitionSeasonTeamForm, CompetitionSeasonTeamInlineFormset
+from app_competitions.forms import CompetitionSeasonInlineFormset, CompetitionSeasonTeamForm, CompetitionSeasonTeamInlineFormset, SeasonForm
 from app_competitions.models import Competition, CompetitionSeason, CompetitionSeasonTeam, Season
 
 class CompetitionSeasonInline(admin.TabularInline):
@@ -12,6 +12,7 @@ class CompetitionSeasonInline(admin.TabularInline):
 class SeasonAdmin(admin.ModelAdmin):
     list_display = ('get_season', 'get_start_year', 'get_end_year')
     list_filter = ('name', )
+    form = SeasonForm
     inlines = [CompetitionSeasonInline] 
 
     def get_season(self, obj):

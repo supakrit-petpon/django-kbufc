@@ -28,7 +28,3 @@ class MatchAdmin(admin.ModelAdmin):
     search_fields = ('home_team__team__name', 'away_team__team__name', 'stadium')
 
     inlines = [MatchLineupInline, MatchEventInline]
-
-@admin.register(Player)
-class PlayerAdmin(admin.ModelAdmin):
-    search_fields = ['name']  # field ที่จะใช้ autocomplete search

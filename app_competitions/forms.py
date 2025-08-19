@@ -32,7 +32,11 @@ class CompetitionSeasonTeamInlineFormset(forms.BaseInlineFormSet):
 class CompetitionSeasonTeamForm(forms.ModelForm):
     class Meta:
         model = CompetitionSeasonTeam
-        fields = '__all__'
+        fields = ['team', 'is_active']
+        labels = {
+            'team': 'ทีม',
+            'is_active': 'ยังอยู่ในลีก'
+        }
 
     def clean(self):
         cleaned_data = super().clean()
@@ -44,3 +48,12 @@ class CompetitionSeasonTeamForm(forms.ModelForm):
                     f"{team} ไม่สามารถอยู่ในรายการแข่งขันนี้ได้ {competition.competition.name}"
                 )
         return cleaned_data
+    
+class SeasonForm(forms.ModelForm):
+    class Meta:
+        fields = ['name', 'start_year', 'end_year']
+        labels = {
+            'name': 'ชื่อฤดูกาล',
+            'start_year': 'ปีที่เรื่ม',
+            'end_year': 'ปีที่สิ้นสุด',
+        }
