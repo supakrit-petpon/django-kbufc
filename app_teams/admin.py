@@ -12,9 +12,10 @@ class TeamAdmin(admin.ModelAdmin):
 
 @admin.register(Player)
 class PlayerAdmin(admin.ModelAdmin):
-    list_display = ('get_fullname', 'get_shirt_number', 'position', 'get_is_stay')
+    list_display = ('get_fullname', 'get_shirt_number', 'get_position', 'get_gender' ,'get_is_stay')
     search_fields = ['name', 'shirt_number']
-    list_filter = ('is_stay', 'shirt_number', 'position')
+    list_filter = ('is_stay', 'position', 'gender')
+    ordering = ['is_stay', 'shirt_number']
     form = PlayerForm
 
     def get_fullname(self, obj):
@@ -24,6 +25,14 @@ class PlayerAdmin(admin.ModelAdmin):
     def get_shirt_number(self, obj):
         return f"{obj.shirt_number}"
     get_shirt_number.short_description = 'เบอร์เสื้อ'
+
+    def get_position(self, obj):
+        return f"{obj.position}"
+    get_position.short_description = 'เพศ'
+
+    def get_gender(self, obj):
+        return f"{obj.gender}"
+    get_gender.short_description = 'เพศ'
 
     def get_is_stay(self, obj):
         return f"{obj.is_stay}"

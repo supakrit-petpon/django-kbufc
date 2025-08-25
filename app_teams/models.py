@@ -34,7 +34,7 @@ class Player(models.Model):
     nationality = models.CharField(max_length=30)
     gender = models.CharField(max_length=5, choices=GENDER, default='men')
     date_of_birth = models.DateField()
-    shirt_number = models.CharField(max_length=2)
+    shirt_number = models.IntegerField(max_length=2)
     position = models.CharField(max_length=20, choices=POSITION)
     personal_info = models.TextField()
     profile_image = models.CharField(max_length=50)
@@ -48,7 +48,7 @@ class Player(models.Model):
         verbose_name = 'นักเตะ'
 
     def __str__(self):
-        return f'{self.first_name}-{self.last_name}: number {self.shirt_number}'
+        return f'{self.first_name}-{self.last_name}: เบอร์ {self.shirt_number}: ({self.gender})'
 
 class Staff(models.Model):
     GENDER = [

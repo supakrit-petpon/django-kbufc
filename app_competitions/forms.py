@@ -5,7 +5,7 @@ from app_competitions.models import CompetitionSeasonTeam
 
 class CompetitionSeasonInlineFormset(forms.BaseInlineFormSet):
     def clean(self):
-        super().clean()
+        cleaned_data = super().clean()
 
         competitions = []
         for form in self.forms:
@@ -15,10 +15,11 @@ class CompetitionSeasonInlineFormset(forms.BaseInlineFormSet):
             if competition in competitions:
                 raise ValidationError("ไม่สามารถเลือก competition เดียวกันซ้ำได้")
             competitions.append(competition)
+        return cleaned_data
 
 class CompetitionSeasonTeamInlineFormset(forms.BaseInlineFormSet):
     def clean(self):
-        super().clean()
+        cleaned_data = super().clean()
 
         competitions = []
         for form in self.forms:
@@ -28,6 +29,7 @@ class CompetitionSeasonTeamInlineFormset(forms.BaseInlineFormSet):
             if team in competitions:
                 raise ValidationError("ไม่สามารถเลือก team เดียวกันซ้ำได้")
             competitions.append(team)
+        return cleaned_data
 
 class CompetitionSeasonTeamForm(forms.ModelForm):
     class Meta:

@@ -35,14 +35,13 @@ ALLOWED_HOSTS = [production_host] if production_host is not None else ["127.0.0.
 # Application definition
 
 INSTALLED_APPS = [
-    # 'jet',
-     'nested_admin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "smart_selects", #ใช้ Chained FK
 
     'app_general.apps.AppGeneralConfig',
     'app_news.apps.AppNewsConfig',
@@ -130,7 +129,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "assets"]  # ไฟล์ static เพิ่มเติม
+STATIC_ROOT = BASE_DIR / "staticfiles"   # โฟลเดอร์สำหรับ collectstatic
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

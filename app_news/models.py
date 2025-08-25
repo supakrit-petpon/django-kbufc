@@ -2,6 +2,8 @@ from django.db import models
 
 # Create your models here.
 class News(models.Model):
+    class Meta:
+        verbose_name = "ข่าวสาร"
     TEAM_TYPE = [
         ('men', 'MEN'),
         ('woman', 'WOMAN'),

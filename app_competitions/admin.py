@@ -2,6 +2,8 @@ from django.contrib import admin
 
 from app_competitions.forms import CompetitionSeasonInlineFormset, CompetitionSeasonTeamForm, CompetitionSeasonTeamInlineFormset, SeasonForm
 from app_competitions.models import Competition, CompetitionSeason, CompetitionSeasonTeam, Season
+from app_teams.models import Team
+
 
 class CompetitionSeasonInline(admin.TabularInline):
     model = CompetitionSeason
@@ -45,24 +47,27 @@ class CompetitionSeasonTeamInline(admin.TabularInline):
         if db_field.name == "team":
             obj_id = request.resolver_match.kwargs.get("object_id")
             if obj_id:
-                from .models import CompetitionSeason, Team
                 comp = CompetitionSeason.objects.filter(id=obj_id).first()
                 if comp:
                     kwargs["queryset"] = Team.objects.filter(team_type=comp.competition.gender)
-                    pass
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 @admin.register(CompetitionSeason)
 class CompetitionSeasonAdmin(admin.ModelAdmin):
     inlines = [CompetitionSeasonTeamInline]
-    list_display = ('get_conpetition', 'get_seasons',)
-    list_filter = ('season', 'season__name')
+    list_display = ('get_competition', 'get_seasons', 'get_team_type')
+    list_filter = ('season', 'season__name', 'competition__gender')
+    ordering = ['season', 'competition__gender']
 
-    def get_conpetition(self, obj):
+    def get_competition(self, obj):
         return obj.competition.name
-    get_conpetition.short_description = 'รายการแข่งขัน'
+    get_competition.short_description = 'รายการแข่งขัน'
 
     def get_seasons(self, obj):
         return obj.season.name
     get_seasons.short_description = 'ฤดูกาล'
 
+    def get_team_type(self, obj):
+        return obj.competition.gender
+    get_team_type.short_description = 'ประเภททีม'
+    

@@ -7,11 +7,10 @@ name = "pypi"
 django = "*"
 mysql-connector-python = "*"
 python-dotenv = "*"
-django-nested-admin = "*"
-django-jet-reboot = "*"
 
 [dev-packages]
 bpython = "*"
+django-smart-selects = "*"
 
 [requires]
 python_version = "3.12"
