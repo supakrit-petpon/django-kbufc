@@ -133,6 +133,8 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "assets"]  # ไฟล์ static เพิ่มเติม
 STATIC_ROOT = BASE_DIR / "staticfiles"   # โฟลเดอร์สำหรับ collectstatic
 
+MEDIA_URL = "media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 

@@ -158,9 +158,11 @@ a{
     background-size: cover;
     background-image: var(--bg-url);
     background-position: center;
-    min-height: calc(100vh - 250px);
+    min-height: calc(100vh - 125px);
+    width: 100%;
 }
 .gradient{
+    padding: 60px 15px 60px 15px;
     background: linear-gradient(to top,
                 rgba(0, 0, 0, 0.372) 50%,
                 /* เริ่มสีดำตรงกลาง */
@@ -186,7 +188,34 @@ a{
     color: #1a1a1a;
 }
 hr.solid {
-    border-top: 0.2px solid rgb(0, 0, 0, 0.17);
+    border-top: 0.1px solid rgb(0, 0, 0, 0.17);
+}
+.empty-items-section {
+    padding: 60px 15px 90px 15px;
+    text-align: center;
+}
+.empty-items-section p{
+    font-family: 'Source Sans 3',sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+.load-more-section{
+    padding: 60px 0px;
+}
+.load-more-section button{
+    font-family: 'Montserrat', Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    background-color: rgba(12,12,12,12);
+    border: none;
+    padding: 20px;
+    margin: 0 15px;
+    width: 345px;
+    text-align: start;
+}
+.load-more-section button:hover{
+    background-color: #6e6e6e;
 }
 /* Site header */
 .primary-header{
@@ -257,6 +286,7 @@ transform: scaleX(1);
 }
 .nav-link.active {
     color: #1a1a1a !important;
+    font-weight: 600;
 }
 
 a.nav-link.active::after {
@@ -385,7 +415,8 @@ a.nav-link.active::after {
     margin-right: 10px;
 }
 .card-img-top{
-    max-height: 200px;
+    width: 100%;
+    height: 200px;
     object-fit: cover;
     transition: transform 1s;
 }

@@ -28,7 +28,6 @@ class Match(models.Model):
         related_name="home_matches",
         on_delete=models.CASCADE,
     )
-
     away_team = ChainedForeignKey(
         CompetitionSeasonTeam,
         chained_field="competition_season",
