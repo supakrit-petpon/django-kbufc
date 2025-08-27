@@ -7,17 +7,16 @@ from django.http import JsonResponse
 
 def load_more_news(request):
     page = int(request.GET.get("page", 1))
-    if request.path == '/news/load-more-news/':
+    team_type = request.GET.get("team_type")  # men, woman, หรือ None
+
+    if team_type == "men":
+        news_queryset = News.objects.filter(news_team_type="men").order_by("-created_at")
+    elif team_type == "woman":
+        news_queryset = News.objects.filter(news_team_type="woman").order_by("-created_at")
+    elif team_type == "all":
         news_queryset = News.objects.order_by("-created_at")
-    elif request.path == '/news/men/load-more-news/':
-        news_queryset = News.objects.filter(news_team_type='men').order_by("-created_at")
-    elif request.path == '/news/woman/load-more-news/':
-        news_queryset = News.objects.filter(news_team_type='woman').order_by("-created_at")
-    else:
-        news_queryset = News.objects.none()
 
     paginator = Paginator(news_queryset, 16)
-
     try:
         page_obj = paginator.page(page)
     except EmptyPage:

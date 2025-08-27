@@ -7,7 +7,7 @@
             {% for value, label in news_team_type %}
             <span class="me-4">
                 <a class="nav-link p-0 {% if request.path == '/news/'|add:value|add:'/' %}active{% else %}disable{% endif %}" 
-                    aria-current="page" href="{% url value %}">
+                    aria-current="page" href="{% url 'news_'|add:value %}">
                     {{label}}
                 </a>
             </span>

@@ -2,23 +2,20 @@ let page = 1; // หน้าเริ่มต้น
 const loadMoreBtn = document.getElementById("load-more-btn");
 const newsContainer = document.getElementById("news-container");
 
-let page_url = ["/news/", "/news/men/", "/news/woman/"];
+// หาค่า team_type จาก path
+let teamType = "all"; // default
+if (window.location.pathname.includes("/men/")) {
+  teamType = "men";
+} else if (window.location.pathname.includes("/woman/")) {
+  teamType = "woman";
+}
 
 loadMoreBtn.addEventListener("click", function () {
   page += 1; // เพิ่ม page ทีละ 1
-  let url = null;
-  let request_path = window.location.pathname;
-  for (let i = 0; i < page_url.length; i++) {
-    if (request_path === page_url[i]) {
-      url = `${page_url[i]}load-more-news/?page=${page}`;
-      break;
-    }
-  }
 
-  if (!url) {
-    console.error("URL not matched with page_url list");
-    return;
-  }
+  // URL fix เป็น absolute ไม่ผูกกับ pathname แล้ว
+  const url = `/news/load-more-news/?page=${page}&team_type=${teamType}`;
+
   fetch(url)
     .then((response) => response.json())
     .then((data) => {
@@ -54,9 +51,9 @@ loadMoreBtn.addEventListener("click", function () {
         });
       }
 
-      // 👇 สำคัญ: เช็ค has_next จาก Django
+      // ถ้าไม่มีหน้าต่อไปแล้ว → ซ่อนปุ่ม
       if (!data.has_next) {
-        loadMoreBtn.style.display = "none"; // ซ่อนปุ่มเมื่อไม่มีหน้าใหม่
+        loadMoreBtn.style.display = "none";
       }
     })
     .catch((error) => console.error("Error:", error));
