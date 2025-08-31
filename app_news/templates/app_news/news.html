@@ -3,7 +3,18 @@
 {% load short_time %}
 {% block site_title %}LASTEST NEWS{% endblock %}
 {% block content %}
-{% include "app_news/components/news_filter.html" with news_team_type=news_team_type %}
+<div class="filter-section d-flex align-items-center w-100 pt-3 pb-2 px-5">
+    <div class="filter-left-section d-flex gap-5">
+            <a href="{% url "news" %}" class="filter-left-item {% if not selected_team_type %}active{% endif %}">
+                All NEWS
+            </a>
+        {% for team_type in TEAM_TYPES %}
+            <a href="{% url "new_team_type" team_type=team_type %}" class="filter-left-item {% if selected_team_type == team_type.name %}active{% endif %}">
+                {{team_type.name|upper}}
+            </a>
+        {% endfor %}
+    </div>
+</div>
 <section class="content-section content-section-single py-5 px-5">
     <div class="content-container">
         {% if news_list %}
@@ -34,7 +45,7 @@
         {% endif %}
         {% else %}
         <div class="empty-items-section">
-            <p>No data avaliable for News</p>
+            <p>No data avaliable for <strong>{{selected_team_type|capfirst}}</strong>, Try changing your selected filters.</p>
         </div>
         {% endif %}
     </div> <!-- row -->

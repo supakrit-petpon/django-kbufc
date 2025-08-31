@@ -1,22 +1,39 @@
 from django.db import models
+from django.utils.text import slugify
 
 # Create your models here.
+class TeamType(models.Model):
+    name = models.CharField(max_length=50)
+    slug = models.SlugField(unique=False, blank=True, null=True)
+
+    class Meta:
+        verbose_name = 'ประเภททีม'
+        
+    def __str__(self):
+        return f'{self.name}'
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
 class Team(models.Model):
     TEAM_TYPE = [
         ('men', 'MEN'),
         ('woman', 'WOMAN'),
     ]
     name = models.CharField(max_length=60)
-    logo_image = models.CharField(max_length=60)
+    logo_image = models.ImageField()
     acronym = models.CharField(max_length=30)
-    team_type = models.CharField(max_length=10, choices=TEAM_TYPE, default='men')
+    team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = 'ทีม'
+        unique_together = ('id', 'team_type')
+
 
     def __str__(self):
         return f'{self.name} ({self.team_type})'
-    
 
 class Player(models.Model):
     GENDER = [
@@ -34,12 +51,12 @@ class Player(models.Model):
     nationality = models.CharField(max_length=30)
     gender = models.CharField(max_length=5, choices=GENDER, default='men')
     date_of_birth = models.DateField()
-    shirt_number = models.IntegerField(max_length=2)
+    shirt_number = models.IntegerField()
     position = models.CharField(max_length=20, choices=POSITION)
     personal_info = models.TextField()
-    profile_image = models.CharField(max_length=50)
-    details_image1 = models.CharField(max_length=50, null=False)
-    details_image2 = models.CharField(max_length=50, null=False)
+    profile_image = models.ImageField(null=True, blank=True)
+    details_image1 = models.ImageField(null=True, blank=True)
+    details_image2 = models.ImageField(null=True, blank=True)
     is_stay = models.BooleanField(default=True)
     #relationship
     team = models.ForeignKey(Team, on_delete=models.CASCADE)
@@ -63,9 +80,9 @@ class Staff(models.Model):
     position = models.CharField(max_length=20)
     date_of_birth = models.DateField()
     personal_info = models.TextField()
-    profile_image = models.CharField(max_length=50)
-    details_image1 = models.CharField(max_length=50, null=False)
-    details_image2 = models.CharField(max_length=50, null=False)
+    profile_image = models.ImageField(null=True, blank=True)
+    details_image1 = models.ImageField(null=True, blank=True)
+    details_image2 = models.ImageField(null=True, blank=True)
     is_stay = models.BooleanField(default=True)
     
     #relationship

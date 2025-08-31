@@ -38,16 +38,15 @@ class MatchLineupInline(BaseMatchInline):
     verbose_name = "รายชื่อนักเตะ"
     ordering = ['-is_starting' ,'player__shirt_number']
 
-    #แสดง player เฉพาะที่ competition.teamtype == player.gender and player.is_stay == True
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
-            if db_field.name == "player":
-                match_id = request.resolver_match.kwargs.get("object_id")
-                if match_id:
-                    match = Match.objects.filter(id=match_id).first()
-                    if match:
-                        match_gender = match.competition_season.competition.gender
-                        kwargs["queryset"] = Player.objects.filter(gender=match_gender).filter(is_stay=True).order_by('shirt_number')
-            return super().formfield_for_foreignkey(db_field, request, **kwargs)
+        if db_field.name == "player":
+            match_id = request.resolver_match.kwargs.get("object_id")
+            if match_id:
+                match = Match.objects.filter(id=match_id).first()
+                if match:
+                    match_team_type = match.competition_season.competition.team_type
+                    kwargs["queryset"] = Player.objects.filter(team__team_type=match_team_type).filter(is_stay=True).order_by('shirt_number')
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 class MatchDisciplineInline(BaseMatchInline):
     model = MatchDiscipline
@@ -165,7 +164,7 @@ class MatchSubstitutionInline(BaseMatchInline):
 class MatchAdmin(admin.ModelAdmin):
     form = MatchForm
     list_display = ('get_home_team', 'get_away_team', 'get_match_datetime', 'get_competition_season', 'match_status')
-    list_filter = ('match_status', 'competition_season__season__name', 'competition_season__competition__name', 'competition_season__competition__gender')
+    list_filter = ('match_status', 'competition_season__season__name', 'competition_season__competition__name', 'competition_season__competition__team_type')
     search_fields = ('home_team__team__name', 'away_team__team__name', 'competition_season')
     inlines = [MatchLineupInline, MatchDisciplineInline, MatchScoreInline, MatchSubstitutionInline]
 
@@ -187,7 +186,7 @@ class MatchAdmin(admin.ModelAdmin):
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'competition_season':
-            kwargs["queryset"] = CompetitionSeason.objects.order_by("season", "competition__gender")
+            kwargs["queryset"] = CompetitionSeason.objects.order_by("season", "competition__team_type")
 
 
         return super().formfield_for_foreignkey(db_field, request, **kwargs)

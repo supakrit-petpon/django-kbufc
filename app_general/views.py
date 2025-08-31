@@ -10,4 +10,3 @@ class HomeView(TemplateView):
         context = super().get_context_data(**kwargs)
         context["news_list"] = News.objects.order_by("-created_at")[:8]
         return context
-    

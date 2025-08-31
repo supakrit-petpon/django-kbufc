@@ -1,19 +1,17 @@
 from django.db import models
 
+from app_teams.models import TeamType
+
 # Create your models here.
 class News(models.Model):
     class Meta:
         verbose_name = "ข่าวสาร"
-    TEAM_TYPE = [
-        ('men', 'MEN'),
-        ('woman', 'WOMAN'),
-    ]
 
     title = models.CharField(max_length=50)
     sub_title = models.CharField(max_length=100)
     description = models.TextField()
     image = models.ImageField()
     created_at = models.DateTimeField(auto_now_add=True)
-    news_team_type = models.CharField(max_length=10, choices=TEAM_TYPE, default='men', db_index=True)
+    team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE)
 
 

@@ -22,6 +22,7 @@ from django.conf import settings
 urlpatterns = [
     path('', include('app_general.urls')),
     path('news/', include('app_news.urls')),
+    path('fixtures/', include('app_fixtures.urls')),
     path('admin/', admin.site.urls),
     path('chaining/', include('smart_selects.urls')),  # <-- ต้องมีบรรทัดนี้
 ]

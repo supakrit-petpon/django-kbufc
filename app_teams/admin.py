@@ -1,9 +1,19 @@
 from django.contrib import admin
 
-from app_teams.forms import PlayerForm, StaffForm, TeamForm
-from app_teams.models import Player, Staff, Team
+from app_teams.forms import PlayerForm, StaffForm, TeamForm, TeamTypeForm
+from app_teams.models import Player, Staff, Team, TeamType
 
 # Register your models here.
+@admin.register(TeamType)
+class TeamTypeAdmin(admin.ModelAdmin):
+    list_display = ('get_name',)
+    exclude = ('slug',)
+    form = TeamTypeForm
+    
+    def get_name(self, obj):
+        return f"{obj.name}"
+    get_name.short_description = 'ประเภททีม'
+
 @admin.register(Team)
 class TeamAdmin(admin.ModelAdmin):
     list_display = ('name', 'acronym', 'team_type')
@@ -42,7 +52,6 @@ class PlayerAdmin(admin.ModelAdmin):
         if db_field.name == "team":
             kwargs["queryset"] = Team.objects.filter(name__istartswith='Kasem')
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
-
 
 @admin.register(Staff)
 class StaffAdmin(admin.ModelAdmin):

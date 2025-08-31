@@ -2,33 +2,18 @@ from django import forms
 from django.core.exceptions import ValidationError
 from collections import Counter
 
-from app_matchs.models import MatchDiscipline, MatchSubstitution
+from app_matchs.models import Match, MatchDiscipline, MatchSubstitution
 from app_teams.models import Player
 
 def check_season_team_type(match, form):
     if not match or not getattr(match, "pk", None):
         return  # match ยังไม่ได้ save
-    season_team_type = match.competition_season.competition.gender
+    season_team_type = match.competition_season.competition.team_type
     
     if form.cleaned_data.get('player') is not None:
-        if form.cleaned_data.get('player').gender != season_team_type:
+        if form.cleaned_data.get('player').team.team_type != season_team_type:
             form.add_error("player", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
 
-
-    # if (form.cleaned_data.get('player_score') is not None and form.cleaned_data.get('minutes') is not None):
-    #     player_score = form.cleaned_data.get('player_score')
-    #     player_assist = form.cleaned_data.get('player_assist')
-    #     if (player_score.gender != season_team_type) or (player_assist.gender != season_team_type):
-    #         form.add_error("player_score", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
-    #         form.add_error("player_assist", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
-
-    # if (form.cleaned_data.get('player_score') is not None and form.cleaned_data.get('player_assist') is not None \
-    #     and form.cleaned_data.get('minutes') is not None):
-    #     player_score = form.cleaned_data.get('player_score')
-    #     player_assist = form.cleaned_data.get('player_assist')
-    #     if (player_score.gender != season_team_type) or (player_assist.gender != season_team_type):
-    #         form.add_error("player_score", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
-    #         form.add_error("player_assist", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
 
 def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message, form_fields):
     if not match or not getattr(match, "pk", None):
@@ -37,8 +22,6 @@ def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message,
     if minutes is None:
         return  # ไม่มีเวลาที่จะเช็ค
     
-    check_minutes(minutes, form)
-
     qs_subs = MatchSubstitution.objects.filter(match_id=match.id).values_list(
         "player_in", "player_out", "minutes", named=True
     )
@@ -64,41 +47,31 @@ def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message,
 class MatchForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
-        errors = {}
         home_team = cleaned_data.get("home_team")
         away_team = cleaned_data.get("away_team")
-        season = cleaned_data.get("competition_season")
-        print(self.cleaned_data)
-        if home_team and away_team and season:
+
+        if home_team and away_team:
             # Home vs Away ต้องไม่ซ้ำ
             if home_team == away_team:
-                errors['home_team'] = ValidationError("ทีมเหย้าไม่สามารถเป็นทีมเดียวกันกับทีมเยือนได้")
-                errors['away_team'] = ValidationError("ทีมเหย้าไม่สามารถเป็นทีมเดียวกันกับทีมเยือนได้")
-
-            # ต้องอยู่ใน season เดียวกัน
-            if (home_team.competition_season != season or away_team.competition_season != season) and (home_team.competition_season != away_team.competition_season):
-                raise ValidationError("ทั้งสองทีมต้องอยู่ในการแข่งขันรายการเดียวกัน")
-
-
-            if home_team.competition_season != season:
-                errors['home_team'] = ValidationError("ทีมเหย้าไม่ได้อยู่ในรายการแข่งขันนี้")
-                errors['competition_season'] = ValidationError("ทีมเหย้าหรือทีมเยือนไม่ได้อยู่ในรายการแข่งขันนี้")
-
-            if away_team.competition_season != season:
-                errors['away_team'] = ValidationError("ทีมเยือนไม่ได้อยู่ในรายการแข่งขันนี้")
-                errors['competition_season'] = ValidationError("ทีมเหย้าหรือทีมเยือนไม่ได้อยู่ในรายการแข่งขันนี้")
-
-            # ต้องเป็นประเภททีมเดียวกัน (ชาย/หญิง)
-            if home_team.team.team_type != away_team.team.team_type:
-                errors['home_team'] = ValidationError("ทั้งสองทีมต้องอยู่ในประเภททีมเดียวกัน (MEN vs MEN) หรือ (WOMAN vs WOMAN)")
-                errors['away_team'] = ValidationError("ทั้งสองทีมต้องอยู่ในประเภททีมเดียวกัน (MEN vs MEN) หรือ (WOMAN vs WOMAN)")
-
-            if errors:
-                raise ValidationError(errors)
+                self.add_error('home_team' ,forms.ValidationError("ทีมเหย้าไม่สามารถเป็นทีมเดียวกันกับทีมเยือนได้"))
+                self.add_error('away_team' , ValidationError("ทีมเยือนไม่สามารถเป็นทีมเดียวกันกับทีมเหย้าได้"))
         
+        # หากอยู่หน้า 'แก้ไข' (change page)
+        if self.instance.pk:
+            pass
+        # หากอยู่หน้า 'เพิ่ม' (add page)
+        else:
+            status_labels = dict(Match.MATCH_STATUS)
+            match_status = cleaned_data.get('match_status')
+            if match_status:
+                match_status_label = status_labels.get(match_status)
+                if match_status != 'ns':
+                    self.add_error('match_status', forms.ValidationError(f"สถานะของแมตช์การแข่งขัน ไม่สามารถเป็น '{match_status_label}' ได้ต้องบันทึกข้อมูลแมตช์ก่อน"))
+
         return cleaned_data
     
     class Meta:
+        model = Match
         fields = ['competition_season', 'home_team', 'away_team', 'match_datetime', 'match_status', 'stadium', 'home_pen_score', 'away_pen_score']
         labels = {
             'competition_season': 'ชื่อรายการแข่งขัน',
@@ -179,6 +152,7 @@ class MatchLineupInlineFormset(forms.BaseInlineFormSet):
             duplicated_shirt_num = [item for item, count in Counter(shirt_num).items() if count > 1]
             if duplicated_shirt_num:
                 raise ValidationError(f"ไม่สามารถเพิ่มนักเตะที่มีเบอร์เดียวกันได้: {[''.join(number) for number in duplicated_shirt_num]}") 
+            
         cleaned_data = super().clean()
         match = getattr(self.instance, "match", None) or self.instance
         if not match:

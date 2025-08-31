@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'app_competitions.apps.AppCompetitionsConfig',
     'app_teams.apps.AppTeamsConfig',
     'app_matchs.apps.AppMatchsConfig',
+    'app_fixtures.apps.AppFixturesConfig',
 ]
 
 MIDDLEWARE = [
@@ -72,6 +73,9 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                'app_general.context_processors.latest_season_context', #เก็บตัวแปร LASTEST_SEASON
+                'app_general.context_processors.team_type_context', #เก็บตัวแปร LASTEST_SEASON
             ],
         },
     },
@@ -117,7 +121,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'th'
+LANGUAGE_CODE = 'en'
 
 TIME_ZONE = 'Asia/Bangkok'
 

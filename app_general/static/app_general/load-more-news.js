@@ -3,12 +3,17 @@ const loadMoreBtn = document.getElementById("load-more-btn");
 const newsContainer = document.getElementById("news-container");
 
 // หาค่า team_type จาก path
-let teamType = "all"; // default
-if (window.location.pathname.includes("/men/")) {
-  teamType = "men";
-} else if (window.location.pathname.includes("/woman/")) {
-  teamType = "woman";
+let teamType = ""; // default
+const path_url = window.location.pathname
+const team_type_param = path_url.split("/")[2]
+if (team_type_param != "") {
+  teamType = team_type_param;
 }
+// if (window.location.pathname.includes("/men/")) {
+//   teamType = "men";
+// } else if (window.location.pathname.includes("/woman/")) {
+//   teamType = "woman";
+// }
 
 loadMoreBtn.addEventListener("click", function () {
   page += 1; // เพิ่ม page ทีละ 1
