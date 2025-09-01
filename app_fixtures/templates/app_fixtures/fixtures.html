@@ -7,7 +7,7 @@
 <div class="filter-section d-flex align-items-center w-100 pt-3 px-5">
     <div class="filter-left-section d-flex gap-5">
         <a href="{% url "fixtures" team_type='men' start_year=LATEST_YEAR %}" class="filter-left-item {% if 'fixtures' in request.path %}active{% endif %}">Fixtures</a>
-        <a href="#" class="filter-left-item {% if 'results' in request.path %}active{% endif %}">Results</a>
+        <a href="{% url "results" team_type='men' start_year=LATEST_YEAR %}" class="filter-left-item {% if 'results' in request.path %}active{% endif %}">Results</a>
     </div>
     <div class="filter-right-section d-flex gap-3 ms-auto">
         <div class="filter-right-content">
@@ -53,21 +53,56 @@
 </div>
 <section class="content-section content-section-single py-5 px-5">
     <div class="content-container">
-        {% if matchs %}
-            {% for match in matchs %}
-                <p>{{match}}</p>
-            {% endfor %}
-        {% else %}
+        {% for month, matches in matchs_items %}
+            <div class="match-section d-flex flex-column mb-5">
+                <div class="month-title">
+                    <h5>{{month|upper}}</h5>
+                </div>
+                {% for match in matches %}
+                <div class="match-card w-100 d-flex flex-column my-3">
+                    <div class="match-card-info d-flex justify-content-between mb-4">
+                        <div class="match-card-info-title d-flex flex-column">
+                            <p class="competition-info m-0">{{match.competition_season.competition.name|upper}}</p>
+                            <span class="match-time-info">{{match.match_datetime|date:"D d F"|upper}} - {{match.stadium|upper}}</span>
+                        </div>
+                        <div class="competition-logo">
+                            <img src="{{match.competition_season.competition.logo_image.url}}" alt="{{match.competition_season.competition.name}}">
+                        </div>
+                    </div>
+                    <div class="match-card-team-info d-flex justify-content-between w-100 mb-5">
+                        <div class="home-team d-flex align-items-center justify-content-between w-100">
+                            <p class="mb-0 me-auto fs-5">{{match.home_team.team.acronym|upper}}</p>
+                            <div class="team-logo">
+                                <img src="{{match.home_team.team.logo_image.url}}" alt="{{match.home_team.name}}-logo">
+                            </div>
+                        </div>
+                        <div class="match-card-time d-flex justify-content-center align-items-center mx-3">
+                            <p class="fs-5 m-0 p-3">{{match.match_datetime|time:"H:i"}}</p>
+                        </div>
+                        <div class="away-team d-flex align-items-center justify-content-between w-100">
+                            <div class="team-logo">
+                                <img src="{{match.away_team.team.logo_image.url}}" alt="{{match.away_team.name}}-logo">
+                            </div>
+                            <p class="mb-0 ms-auto fs-5">{{match.away_team.team.acronym|upper}}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% empty %}
         <div class="empty-items-section">
             <p>No data avaliable for <strong>{{selected_team_type|upper}}</strong> Fixtures 
-                ({{selected_start_year}}/{{selected_start_year|add:"1"}}
-                {%if selected_competitions %}
-                    , {{selected_competitions|capfirst}}
-                {%endif%}
-                )
+                (
+                    {{selected_start_year}}/{{selected_start_year|add:"1"}}
+                    {%if selected_competitions %}
+                        , {{selected_competitions|upper}}                    
+                    {%endif%}
+                ).
             </p>
+            <br>
+            <p>Try changing your selected filters.</p>
         </div>
-        {% endif %}
+        {% endfor %}
     </div>
 </section>
 {% endblock  %}

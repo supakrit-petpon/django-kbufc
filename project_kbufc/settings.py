@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'app_teams.apps.AppTeamsConfig',
     'app_matchs.apps.AppMatchsConfig',
     'app_fixtures.apps.AppFixturesConfig',
+    'app_results.apps.AppResultsConfig',
 ]
 
 MIDDLEWARE = [

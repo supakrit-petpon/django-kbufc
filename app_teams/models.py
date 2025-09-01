@@ -65,7 +65,7 @@ class Player(models.Model):
         verbose_name = 'นักเตะ'
 
     def __str__(self):
-        return f'{self.first_name}-{self.last_name}: เบอร์ {self.shirt_number}: ({self.gender})'
+        return f'{self.first_name}-{self.last_name}: เบอร์ {self.shirt_number}: ({self.position}) ({self.gender})'
 
 class Staff(models.Model):
     GENDER = [

@@ -18,6 +18,7 @@ class TeamTypeAdmin(admin.ModelAdmin):
 class TeamAdmin(admin.ModelAdmin):
     list_display = ('name', 'acronym', 'team_type')
     list_filter = ['team_type']
+    ordering = ['team_type']
     form = TeamForm
 
 @admin.register(Player)

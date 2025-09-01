@@ -1,0 +1,136 @@
+
+{% extends 'app_general/components/base.html' %}
+{% load static %}
+{% load short_time %}
+{% block site_title %}RESULTS{% endblock %}
+{% block content %}
+<div class="filter-section d-flex align-items-center w-100 pt-3 px-5">
+    <div class="filter-left-section d-flex gap-5">
+        <a href="{% url "fixtures" team_type='men' start_year=LATEST_YEAR %}" class="filter-left-item {% if 'fixtures' in request.path %}active{% endif %}">Fixtures</a>
+        <a href="{% url "results" team_type='men' start_year=LATEST_YEAR %}" class="filter-left-item {% if 'results' in request.path %}active{% endif %}">Results</a>
+    </div>
+    <div class="filter-right-section d-flex gap-3 ms-auto">
+        <div class="filter-right-content">
+            <select id="team-type-dropdown" name="team-type" data-team-type="{{ team_type }}">
+                {% for team_type in TEAM_TYPES %}
+                <option value="{{team_type}}" {% if selected_team_type == team_type.name %}selected{% endif %}>{{team_type|upper}}</option>
+                {% empty %}
+                {% endfor %}
+            </select>
+        </div>
+    <div class="filter-right-content">
+        <select id="season-dropdown" name="season" data-season="{{ season }}">
+                {% if seasons %}
+                    {% for season in seasons %}
+                        <option value="{{ season.season__start_year }}" {% if season.season__start_year == selected_start_year %}selected{% endif %}>
+                            {{ season.season__name }}
+                        </option>
+                    
+                    {% endfor %}
+                {% else %}
+                    <option>-</option>
+                {% endif %}
+        </select>
+    </div>
+    <div class="filter-right-content">
+        <select id="competition-dropdown" name="competition" data-competition="{{competition}}">
+            {% if competitions %}
+            <option value="all-competitions" {% if selected_competitions is None %}selected{% endif %}>
+                All Competitions
+            </option>
+                {% for competition in competitions %}
+                <option value="{{competition.competition__slug}}" {% if competition.competition__slug == selected_competitions %}selected{% endif %}>
+                    {{competition.competition__name}}
+                </option>
+                {% endfor %}
+            {% else %}
+                <option>All Competitions</option>
+            {% endif %}
+
+        </select>
+    </div>
+    </div>
+</div>
+<section class="content-section content-section-single py-5 px-5">
+    <div class="content-container">
+        {% for month, matches in matchs_items %}
+            <div class="match-section d-flex flex-column mb-5">
+                <div class="month-title">
+                    <h5>{{month|upper}}</h5>
+                </div>
+                {% for match in matches %}
+                <div class="match-card w-100 d-flex flex-column my-3">
+                    <div class="match-card-info d-flex justify-content-between mb-4">
+                        <div class="match-card-info-title d-flex flex-column">
+                            <p class="competition-info m-0">{{match.match.competition_season.competition.name|upper}}</p>
+                            <span class="match-time-info">{{match.match.match_datetime|date:"D d F"|upper}} - {{match.match.stadium|upper}}</span>
+                        </div>
+                        <div class="competition-logo">
+                            <img src="{{match.match.competition_season.competition.logo_image.url}}" alt="{{match.match.competition_season.competition.name}}">
+                        </div>
+                    </div>
+                    <div class="match-card-team-info d-flex justify-content-between w-100 mb-5">
+                        <div class="home-team d-flex align-items-center justify-content-between w-100">
+                            <p class="mb-0 me-auto fs-5">{{match.match.home_team.team.acronym|upper}}</p>
+                            <div class="team-logo">
+                                <img src="{{match.match.home_team.team.logo_image.url}}" alt="{{match.match.home_team.name}}-logo">
+                            </div>
+                        </div>
+
+                        <div class="match-card-score d-flex justify-content-center align-items-center gap-1 mx-4">
+                        {% if "kasem" in match.match.home_team.name %}
+                            <div class="home-score d-flex flex-column justify-content-center align-items-center p-3">
+                                <p class="m-0 fs-5">{{match.match_score.our_score}}</p>
+                                {% if match.match.home_pen_score and match.match.away_pen_score %}
+                                <p class="m-0 fs-5">({{match.match.home_pen_score}})</p>
+                                {% endif %}
+                            </div>
+                            <div class="away-score d-flex flex-column justify-content-center align-items-center p-3">
+                                <p class="m-0 fs-5">{{match.match_score.opponent_score}}</p>
+                                {% if match.match.home_pen_score and match.match.away_pen_score %}
+                                <p class="m-0 fs-5">({{match.match.away_pen_score}})</p>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="home-score d-flex flex-column justify-content-center align-items-center p-3">
+                                <p class="m-0 fs-5">{{match.match_score.opponent_score}}</p>
+                                {% if match.match.home_pen_score and match.match.away_pen_score %}
+                                <p class="m-0 fs-5">({{match.match.home_pen_score}})</p>
+                                {% endif %}
+                            </div>
+                            <div class="away-score d-flex flex-column justify-content-center align-items-center p-3">
+                                <p class="m-0 fs-5">{{match.match_score.our_score}}</p>
+                                {% if match.match.home_pen_score and match.match.away_pen_score %}
+                                <p class="m-0 fs-5">({{match.match.away_pen_score}})</p>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                        </div> 
+                        <div class="away-team d-flex align-items-center justify-content-between w-100">
+                            <div class="team-logo">
+                                <img src="{{match.match.away_team.team.logo_image.url}}" alt="{{match.match.away_team.name}}-logo">
+                            </div>
+                            <p class="mb-0 ms-auto fs-5">{{match.match.away_team.team.acronym|upper}}</p>
+                        </div>
+                    </div>
+                    <a href="#" class="match-review text-center mb-3"><span>MATCH REVIEW</span></a>
+                </div>
+                {% endfor %}
+            </div>
+        {% empty %}
+        <div class="empty-items-section">
+            <p>No data avaliable for <strong>{{selected_team_type|upper}}</strong> Results 
+                (
+                    {{selected_start_year}}/{{selected_start_year|add:"1"}}
+                    {%if selected_competitions %}
+                        , {{selected_competitions|upper}}                    
+                    {%endif%}
+                ).
+            </p>
+            <br>
+            <p>Try changing your selected filters.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock  %}

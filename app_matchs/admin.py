@@ -167,6 +167,7 @@ class MatchAdmin(admin.ModelAdmin):
     list_filter = ('match_status', 'competition_season__season__name', 'competition_season__competition__name', 'competition_season__competition__team_type')
     search_fields = ('home_team__team__name', 'away_team__team__name', 'competition_season')
     inlines = [MatchLineupInline, MatchDisciplineInline, MatchScoreInline, MatchSubstitutionInline]
+    ordering = ['-match_datetime']
 
     def get_home_team(self, obj):
         return obj.home_team

@@ -1,7 +1,6 @@
-//Fixtures team-type dropdown
+// team-type dropdown
 document.addEventListener("DOMContentLoaded", () => {
   const teamTypeDropdown = document.getElementById("team-type-dropdown");
-
   if (teamTypeDropdown) {
     teamTypeDropdown.addEventListener("change", (event) => {
       const selectedTeamType = event.target.value;
@@ -17,16 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
       if (pathParts.length >= 3 && !isNaN(parseInt(pathParts[2]))) {
         currentYear = `/${pathParts[2]}`;
       }
-
-      // สร้าง URL ใหม่ด้วย team type ที่เลือก และปีเดิม
-      const newUrl = `/fixtures/${selectedTeamType}${currentYear}/`;
-      window.location.href = newUrl;
+      if(pathParts[0] == "fixtures"){
+        const newUrl = `/fixtures/${selectedTeamType}${currentYear}/`;
+        window.location.href = newUrl;
+      }else{
+        const newUrl = `/results/${selectedTeamType}${currentYear}/`;
+        window.location.href = newUrl;
+      }
     });
   }
 });
 // <--> end
 
-// Fixtures season dropdown
+//  season dropdown
 document.addEventListener("DOMContentLoaded", () => {
   const seasonDropdown = document.getElementById("season-dropdown");
 
@@ -46,14 +48,18 @@ document.addEventListener("DOMContentLoaded", () => {
           teamType = pathParts[1];
       }
       seasonDropdown.sece
-      // สร้าง URL ใหม่
+      if (pathParts[0] == "fixtures") {
       const newUrl = `/fixtures/${teamType}/${selectedSeason}/`;
       window.location.href = newUrl;
+      } else {
+      const newUrl = `/results/${teamType}/${selectedSeason}/`;
+      window.location.href = newUrl;
+      }
     });
   }
 });
 
-// Fixtures competitions dropdown
+//  competitions dropdown
 document.addEventListener("DOMContentLoaded", () => {
   const competitionDropdown = document.getElementById("competition-dropdown");
 
@@ -73,17 +79,30 @@ document.addEventListener("DOMContentLoaded", () => {
       if (pathParts.length > 2) {
         season = pathParts[2];
       }
-      
+
+      if (pathParts[0] == "fixtures") {
+        let newUrl = `/fixtures/${teamType}/${season}/${selectedCompetition}`;
+
+        if (!season) {
+          newUrl = `/fixtures/${teamType}/${selectedCompetition}`;
+        }
+        window.location.href = newUrl;
+      } else {
+        let newUrl = `/results/${teamType}/${season}/${selectedCompetition}`;
+
+        if (!season) {
+          newUrl = `/results/${teamType}/${selectedCompetition}`;
+        }
+        window.location.href = newUrl;
+      }
       // สร้าง URL ใหม่
       // ตรวจสอบว่ามีค่า season หรือไม่ เพื่อสร้าง URL ที่ถูกต้อง
-      let newUrl = `/fixtures/${teamType}/${season}/${selectedCompetition}`;
+      
       
       // ถ้าไม่มี season ใน URL เดิม ก็ไม่ต้องใส่ใน URL ใหม่
-      if (!season) {
-          newUrl = `/fixtures/${teamType}/${selectedCompetition}`;
-      }
 
-      window.location.href = newUrl;
+
+      // window.location.href = newUrl;
     });
   }
 });
