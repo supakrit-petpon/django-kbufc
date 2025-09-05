@@ -7,6 +7,9 @@ from app_teams.models import Team, TeamType
 def get_next_year():
     return datetime.now().year + 1
 
+def competition_dir_path(instance, filename):
+     return 'competitions/competition_{0}/{1}'.format(instance.id, filename)
+
 class Season(models.Model):
     name = models.CharField(max_length=9)
     start_year = models.IntegerField(default=datetime.now().year)
@@ -21,7 +24,9 @@ class Season(models.Model):
 class Competition(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(unique=False, blank=True, null=True)
-    logo_image = models.ImageField()
+    logo_image = models.ImageField(
+        upload_to=competition_dir_path
+    )
     seasons = models.ManyToManyField(Season, through='CompetitionSeason', related_name='competitions')
     team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE)
     

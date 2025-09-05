@@ -14,7 +14,6 @@ def check_season_team_type(match, form):
         if form.cleaned_data.get('player').team.team_type != season_team_type:
             form.add_error("player", "ไม่สามารถเพิ่มนักเตะคนนี้ได้ เพราะเพศของนักเตะไม่ตรงกับรายการแข่งขัน")
 
-
 def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message, form_fields):
     if not match or not getattr(match, "pk", None):
         return  # match ยังไม่ได้ save
@@ -43,8 +42,24 @@ def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message,
             if player.id == subbed_player_in and minutes < subbed_minutes:
                 form.add_error(form_fields[i], error_message["subbed_in"])
 
-
 class MatchForm(forms.ModelForm):
+
+    class Meta:
+        model = Match
+        fields = ['competition_season', 'home_team', 'away_team', 'match_datetime', 'match_status', 'match_image', 'stadium', 'home_pen_score', 'away_pen_score']
+        labels = {
+            'competition_season': 'ชื่อรายการแข่งขัน',
+            'home_team': 'ทีมเหย้า',
+            'away_team': 'ทีมเยือน',
+            'match_datetime': 'วันเวลาที่แข่งขัน',
+            'match_status': 'สถานะของแมตช์การแข่งขัน',
+            'match_image': 'รูปแมตช์การแข่งขัน',
+            'stadium': 'สนามแข่ง',
+            'home_pen_score': 'สกอร์ของการยิงจุดโทษทีมเหย้า',
+            'away_pen_score': 'สกอร์ของการยิงจุดโทษทีมเยือน',
+        }
+
+
     def clean(self):
         cleaned_data = super().clean()
         home_team = cleaned_data.get("home_team")
@@ -69,20 +84,6 @@ class MatchForm(forms.ModelForm):
                     self.add_error('match_status', forms.ValidationError(f"สถานะของแมตช์การแข่งขัน ไม่สามารถเป็น '{match_status_label}' ได้ต้องบันทึกข้อมูลแมตช์ก่อน"))
 
         return cleaned_data
-    
-    class Meta:
-        model = Match
-        fields = ['competition_season', 'home_team', 'away_team', 'match_datetime', 'match_status', 'stadium', 'home_pen_score', 'away_pen_score']
-        labels = {
-            'competition_season': 'ชื่อรายการแข่งขัน',
-            'home_team': 'ทีมเหย้า',
-            'away_team': 'ทีมเยือน',
-            'match_datetime': 'วันเวลาที่แข่งขัน',
-            'match_status': 'สถานะของแมตช์การแข่งขัน',
-            'stadium': 'สนามแข่ง',
-            'home_pen_score': 'สกอร์ของการยิงจุดโทษทีมเหย้า',
-            'away_pen_score': 'สกอร์ของการยิงจุดโทษทีมเยือน',
-        }
 
 class MatchSubsitutionForm(forms.ModelForm):
     class Meta:
@@ -115,20 +116,35 @@ class MatchDisciplineForm(forms.ModelForm):
 
 class MatchScoreForm(forms.ModelForm):
     class Meta:
-        fields = ['player_score', 'player_assist', 'minutes', 'extra_time', 'opponent_player_name']
+        fields = ['player_score', 'player_assist', 'minutes', 'extra_time', 'opponent_player_name', 'is_own_goal']
         labels = {
             'player_score': 'นักเตะที่ทำประตู', 
             'player_assist': 'นักเตะที่แอสซิส', 
             'minutes': 'นาที', 
             'extra_time': 'ทดเวลาพิเศษ',
-            'opponent_player_name': 'ชื่อนักเตะทีมตรงข้าม'
+            'opponent_player_name': 'ชื่อนักเตะทีมตรงข้าม',
+            'is_own_goal': 'own goal'
         }
 
 class MatchLineupInlineFormset(forms.BaseInlineFormSet):
     def clean(self):
         def common_validation(forms, players, match):
+            goalkeeppers_list = []
             for form in forms:
                 check_season_team_type(match, form)
+                
+                #Check goalkeeper
+                player = form.cleaned_data.get('player')
+                is_starting = form.cleaned_data.get('is_starting')
+                if player.position == 'goalkeepers' and is_starting == True:
+                    goalkeeppers_list.append(player)
+                if len(goalkeeppers_list) > 1 :
+                    form.add_error('player', 'ไม่สามารถมีผู้รักษาประตูเป็นตัวจริงได้มากกว่า 1 คน')
+                    break
+                elif len(goalkeeppers_list) < 1 :
+                    form.add_error('player', 'ต้องส่งผู้รักษาประตูลงเป็นตัวจริง 1 คน')
+                    break
+
 
             is_starting_list = [form.cleaned_data.get("is_starting") for form in forms]
             if is_starting_list.count(True) > 11 or is_starting_list.count(True) < 11:
@@ -138,12 +154,6 @@ class MatchLineupInlineFormset(forms.BaseInlineFormSet):
             if has_captain.count(True)> 1 or has_captain.count(True) < 1:
                 raise ValidationError(f"กัปตันทีมมีได้ 1 คน, ตอนนี้มี {has_captain.count(True)} คน")       
                     
-            has_goalkeeper = [player for player in players if player.position == 'goalkeepers']
-            if len(has_goalkeeper) > 1:
-                raise ValidationError("ไม่สามารถมีผู้รักษาประตูมากกว่า 1 คน")
-            if len(has_goalkeeper) < 1:
-                raise ValidationError("ต้องส่งผู้รักษาประตูลงเล่น 1 คน")
-                        
             duplicates_player = [item for item, count in Counter(players).items() if count > 1]
             if duplicates_player:
                 raise ValidationError(f"ไม่สามารถเพิ่มนักเตะที่ลงแล้วได้: {[''.join(player.first_name) for player in duplicates_player]}")

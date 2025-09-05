@@ -3,7 +3,7 @@ from django.views.generic import TemplateView
 
 from app_competitions.models import CompetitionSeason
 from app_matchs.models import Match, MatchScore
-# Create your views here.
+
 class ResultsViews(TemplateView):
     template_name = 'app_results/results.html'
     
@@ -33,10 +33,10 @@ class ResultsViews(TemplateView):
             if matchs:
                 match_list = []
                 for match in matchs:
-                    match_scores = MatchScore.objects.filter(match=match).values_list('player_score_id', 'opponent_player_name', named=True)
+                    match_scores = MatchScore.objects.filter(match=match).values_list('player_score_id', 'opponent_player_name', 'is_own_goal', named=True)
                     match_score = {
-                    "our_score": len([row.player_score_id for row in match_scores if row.player_score_id]),
-                    "opponent_score": len([row.opponent_player_name for row in match_scores if row.opponent_player_name])
+                        "our_score": len([row.player_score_id for row in match_scores if (row.player_score_id is not None and row.is_own_goal == False) or (row.opponent_player_name is not None and row.is_own_goal == True)]),
+                        "opponent_score": len([row.opponent_player_name for row in match_scores if (row.opponent_player_name is not None and row.is_own_goal == False) or (row.player_score_id is not None and row.is_own_goal == True)])
                     }
                     matchs = {
                         'match': match,
@@ -96,17 +96,12 @@ class ResultsCompetitionsViews(TemplateView):
                     competition_season__competition__team_type__name = team_type,
                     match_status='ft',
                     )
-                # matches_by_month = defaultdict(list)
-                # for match in matchs:
-                #     match_month = match.match_datetime.strftime("%B %Y")
-                #     matches_by_month[match_month].append(match)
-                # context['matchs_items'] = list(matches_by_month.items())
             match_list = []
             for match in matchs:
-                match_scores = MatchScore.objects.filter(match=match).values_list('player_score_id', 'opponent_player_name', named=True)
+                match_scores = MatchScore.objects.filter(match=match).values_list('player_score_id', 'opponent_player_name', 'is_own_goal', named=True)
                 match_score = {
-                    "our_score": len([row.player_score_id for row in match_scores if row.player_score_id]),
-                    "opponent_score": len([row.opponent_player_name for row in match_scores if row.opponent_player_name])
+                    "our_score": len([row.player_score_id for row in match_scores if (row.player_score_id is not None and row.is_own_goal == False) or (row.opponent_player_name is not None and row.is_own_goal == True)]),
+                    "opponent_score": len([row.opponent_player_name for row in match_scores if (row.opponent_player_name is not None and row.is_own_goal == False) or (row.player_score_id is not None and row.is_own_goal == True)])
                     }
                 matchs = {
                         'match': match,

@@ -4,7 +4,6 @@ from app_competitions.models import CompetitionSeasonTeam, CompetitionSeason
 from app_teams.models import Player
 from smart_selects.db_fields import ChainedForeignKey
 
-
 # Create your models here.
 class Match(models.Model):
     class Meta:
@@ -38,11 +37,12 @@ class Match(models.Model):
         related_name="away_matches",
         on_delete=models.CASCADE,
     )
-    match_datetime = models.DateTimeField()
+    match_datetime = models.DateTimeField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
     match_status = models.CharField(max_length=2, choices=MATCH_STATUS, default='ns')
     stadium = models.CharField(max_length=100)
-    home_pen_score = models.CharField(max_length=10, null=True, blank=True)
-    away_pen_score = models.CharField(max_length=10, null=True, blank=True)
+    match_image = models.ImageField(null=True, blank=True, upload_to="matchs/", help_text="สามารถใส่หลังจบแมตช์ได้")
+    home_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ")
+    away_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ")
 
     def __str__(self):
         formatted_date = self.match_datetime.strftime("%d-%M-%Y")
@@ -78,7 +78,10 @@ class MatchScore(models.Model):
                                        null=True, blank=True)
     minutes = models.PositiveSmallIntegerField()
     extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None)
-    opponent_player_name = models.CharField(null=True, blank=True, max_length=100)
+    opponent_player_name = models.CharField(null=True, blank=True, max_length=100,
+                                            help_text="ใส่ข้อมูล(ชื่อจริง.นามสกุล) เช่น Supakrit.P")
+    is_own_goal = models.BooleanField(default=False)
+
 
 class MatchDiscipline(models.Model):
     DISCIPLINE_TYPE = [

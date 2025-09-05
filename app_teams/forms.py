@@ -4,6 +4,7 @@ from app_teams.models import Player, Staff, Team, TeamType
 
 
 class PlayerForm(forms.ModelForm):
+ 
     class Meta:
         model = Player
         fields = ['first_name', 'last_name', 'nationality', 'gender', 'position', 'shirt_number', 'date_of_birth',
@@ -50,11 +51,11 @@ class PlayerForm(forms.ModelForm):
                     self.add_error('gender', forms.ValidationError(f'ไม่สามารถอยู่ทีมนี้ได้ เนื่องจากเพศไม่ตรงกับประเภททีม'))
                     self.add_error('team', forms.ValidationError(f'ไม่สามารถอยู่ทีมนี้ได้ เนื่องจากเพศไม่ตรงกับประเภททีม'))
 
-                #Check Shirt Number and is_stay and team
-        shirt_numner = cleaned_data.get('shirt_number')
-        if shirt_numner:
+        #Check Shirt Number and is_stay and team
+        shirt_number = cleaned_data.get('shirt_number')
+        if shirt_number:
             exist_player_shirt_number = Player.objects.filter(
-                shirt_numner__iexact = shirt_numner,
+                shirt_number__iexact = shirt_number,
                 is_stay=True,
                 team=team
             ).exclude(pk=self.instance.pk).first()

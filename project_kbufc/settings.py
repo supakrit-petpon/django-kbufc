@@ -130,6 +130,14 @@ USE_I18N = True
 
 USE_TZ = True
 
+# settings.py
+DATE_FORMAT = "d/m/Y"
+DATETIME_FORMAT = "d/m/Y H:i"
+DATE_INPUT_FORMATS = ["%d/%m/%Y"]
+DATETIME_INPUT_FORMATS = ["%d/%m/%Y %H:%M", "%Y-%m-%d %H:%M:%S"]
+
+USE_L10N = False   # ต้องปิด ไม่งั้น Django จะ override ด้วย locale
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/

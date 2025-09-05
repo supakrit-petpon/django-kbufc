@@ -23,7 +23,11 @@ class Team(models.Model):
         ('woman', 'WOMAN'),
     ]
     name = models.CharField(max_length=60)
-    logo_image = models.ImageField()
+    logo_image = models.ImageField(
+        upload_to="teams_logo/",
+        blank=True,
+        null=True
+    )
     acronym = models.CharField(max_length=30)
     team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE)
 
@@ -46,19 +50,19 @@ class Player(models.Model):
         ('midfielders', 'Midfielders'),
         ('forwards', 'Forwards'),
     ]
+    slug = models.SlugField(unique=False, blank=True, null=True)
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     nationality = models.CharField(max_length=30)
     gender = models.CharField(max_length=5, choices=GENDER, default='men')
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
     shirt_number = models.IntegerField()
     position = models.CharField(max_length=20, choices=POSITION)
     personal_info = models.TextField()
-    profile_image = models.ImageField(null=True, blank=True)
-    details_image1 = models.ImageField(null=True, blank=True)
-    details_image2 = models.ImageField(null=True, blank=True)
+    profile_image = models.ImageField(blank=True, null=True, upload_to="players/profile/")
+    details_image1 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
+    details_image2 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
     is_stay = models.BooleanField(default=True)
-    #relationship
     team = models.ForeignKey(Team, on_delete=models.CASCADE)
 
     class Meta:
@@ -66,23 +70,29 @@ class Player(models.Model):
 
     def __str__(self):
         return f'{self.first_name}-{self.last_name}: เบอร์ {self.shirt_number}: ({self.position}) ({self.gender})'
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            full_name = ' '.join([self.first_name, self.last_name])
+            self.slug = slugify(full_name)
+        super().save(*args, **kwargs)
 
 class Staff(models.Model):
     GENDER = [
         ('men', 'MEN'),
         ('woman', 'WOMAN'),
     ]
-
+    slug = models.SlugField(unique=False, blank=True, null=True)
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     nationality = models.CharField(max_length=30)
     gender = models.CharField(max_length=5, choices=GENDER, default='men')
     position = models.CharField(max_length=20)
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
     personal_info = models.TextField()
-    profile_image = models.ImageField(null=True, blank=True)
-    details_image1 = models.ImageField(null=True, blank=True)
-    details_image2 = models.ImageField(null=True, blank=True)
+    profile_image = models.ImageField(null=True, blank=True, upload_to="staffs/profile/")
+    details_image1 = models.ImageField(null=True, blank=True, upload_to="staffs/details_images/")
+    details_image2 = models.ImageField(null=True, blank=True, upload_to="staffs/details_images/")
     is_stay = models.BooleanField(default=True)
     
     #relationship
@@ -93,3 +103,9 @@ class Staff(models.Model):
 
     def __str__(self):
         return f'{self.first_name}-{self.last_name}: {self.position}'
+    
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            full_name = ' '.join([self.first_name, self.last_name])
+            self.slug = slugify(full_name)
+        super().save(*args, **kwargs)

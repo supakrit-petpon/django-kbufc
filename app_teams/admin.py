@@ -28,6 +28,7 @@ class PlayerAdmin(admin.ModelAdmin):
     list_filter = ('is_stay', 'position', 'gender')
     ordering = ['is_stay', 'shirt_number']
     form = PlayerForm
+    exclude = ('slug',)
 
     def get_fullname(self, obj):
         return f"{obj.first_name} {obj.last_name}"

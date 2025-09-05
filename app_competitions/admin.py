@@ -32,10 +32,11 @@ class SeasonAdmin(admin.ModelAdmin):
 
 @admin.register(Competition)
 class CompetitionAdmin(admin.ModelAdmin):
+    list_display = ('name', 'team_type')
+    list_filter = ('team_type', )
     form = CompetitionForm
     exclude = ('slug',)
-    def get_model_perms(self, request):
-        return {}
+
 
 class CompetitionSeasonTeamInline(admin.TabularInline):
     model = CompetitionSeasonTeam

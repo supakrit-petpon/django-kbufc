@@ -24,6 +24,7 @@ urlpatterns = [
     path('news/', include('app_news.urls')),
     path('fixtures/', include('app_fixtures.urls')),
     path('results/', include('app_results.urls')),
+    path('matches/', include('app_matchs.urls')),
     path('admin/', admin.site.urls),
     path('chaining/', include('smart_selects.urls')),  # <-- ต้องมีบรรทัดนี้
 ]

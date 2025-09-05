@@ -160,7 +160,7 @@ a:hover{
     background-size: cover;
     background-image: var(--bg-url);
     background-position: center;
-    min-height: calc(100vh - 125px);
+    min-height: calc(100vh - 110px);
     width: 100%;
 }
 .gradient{
@@ -216,6 +216,9 @@ hr.solid {
 }
 .load-more-section button:hover{
     background-color: #6e6e6e;
+}
+.text-grey{
+    color: #A3A3A3;
 }
 /* Site header */
 .primary-header{
@@ -417,16 +420,6 @@ hr.solid {
     border: none;
 }
 
-.right-container-news{
-    margin-left: auto;
-    margin-top: 10px;
-}
-
-.right-container-news span{
-    font-size: 14px;
-    font-weight: 600;
-    color: #000000;
-}
 .card{
     border-radius: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -577,8 +570,8 @@ hr.solid {
     height: 100%;
 }
 .team-logo{
-    width: 50px;
-    height: 50px;
+    width: 70px;
+    height: 70px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -589,14 +582,28 @@ hr.solid {
     width: 100%;
     height: 100%;
 }
+.team-unknown-logo{
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+}
+.team-unknown-logo img{
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
 .match-card-time{
     height: 50px;
     background: #e6e6e6;
 }
-.match-review span{
+.match-review i{
     position: relative;
 }
-.match-review span::after{
+.match-review i::after{
     content: '';
     height: 2px;
     width: 100%;
@@ -608,8 +615,135 @@ hr.solid {
     transform-origin: center;
     transition: transform 0.3s ease-in-out;
 }
-.match-review:hover span::after{
+.match-review:hover i::after{
     transform: scaleX(1);
     transform-origin: center;
     color: #E46B03;
+}
+
+/* match details */
+.match-status-container{
+    background-color: #1a1a1a;
+}
+.match-status-container p{
+    font-size: 50px;
+    font-family: 'Bebas Neue';
+}
+.match-team-logo{
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.match-team-logo img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
+.team-info-section p{
+    font-family: 'Bebas Neue';
+}
+.match-score-container p{
+    font-size: 50px;
+}
+.match-score-player{
+    width: 200px;
+}
+.lineup-content-section{
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #6e6e6e;
+}
+.lineups-sub-title::before{
+    content: '';
+    height: 75%;
+    width: 8px;
+    background-color: #E46B03;
+    position: absolute;
+    left: -15px;
+    top: 3px;
+}
+.player-profile{
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    border: 1px solid #E46B03;
+    position: relative;
+    background-size: contain;
+    background-image: var(--bg-url);
+    background-position: center;
+}
+
+.test-profile{
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    border: 1px solid #E46B03;
+    position: relative;
+    background-image: url('media/players/unknown_player.png');
+}
+.sub-out, .sub-in{
+    background-color: #1a1a1a;
+    border : 1px solid #A3A3A3;
+    width: 46px;
+    height: 16px;
+    border-radius: 8px;
+    position: absolute;
+    bottom: -10px;
+    left: -3px;
+    right: 0;
+}
+.sub-out img, .sub-in img{
+    width: 12px;
+    height: 10px;
+}
+.sub-out p, .sub-in p{
+    font-size: 11px;
+}
+
+.is-captain{
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    z-index: 1;
+}
+.player_in, .player_out{
+    font-size: 14px;
+}
+
+.yellow-card {
+     width: 7px;
+     height: 10px;
+     background-color: yellow;
+     position: absolute;
+     border-radius: 1px;
+     top: 0px;
+     left: -3px;
+}
+.red-card {
+    width: 7px;
+    height: 10px;
+    background-color: red;
+    position: absolute;
+    border-radius: 1px;
+    top: 0px;
+    left: -3px;
+}
+
+.yellow-red-card {
+    width: 7px;
+    height: 10px;
+    background-color: yellow;
+    position: relative;
+    border-radius: 1px;
+}
+.yellow-red-card .red-card{
+    width: 7px;
+    height: 10px;
+    background-color: red;
+    position: absolute;
+    border-radius: 1px;
+    top: 0px;
+    left: -5px;
 }
