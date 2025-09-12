@@ -53,9 +53,7 @@ class FixturesCompetitionsViews(TemplateView):
         team_type = kwargs.get('team_type')
         year = kwargs.get('start_year')
         competitions_slug = kwargs.get('competitions_slug')
-        context['selected_start_year'] = year
-        context['selected_competitions'] = competitions_slug
-        context['selected_team_type'] = team_type
+
 
         competitions = CompetitionSeason.objects.filter(competition__team_type__name=team_type, season__start_year=year).values_list('competition__id', 'competition__name', 'competition__slug', named=True)
         seasons = (
@@ -90,7 +88,9 @@ class FixturesCompetitionsViews(TemplateView):
                     matches_by_month[match_month].append(match)
                 context['matchs_items'] = list(matches_by_month.items())
                 
-            
+            context['selected_start_year'] = year
+            context['selected_competitions'] = competitions_slug
+            context['selected_team_type'] = team_type
             context['seasons'] = seasons
             context['competitions'] = competitions
 

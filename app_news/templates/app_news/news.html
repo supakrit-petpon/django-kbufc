@@ -18,9 +18,9 @@
 <section class="content-section content-section-single py-5 px-5">
     <div class="content-container">
         {% if news_list %}
-        <div class="row row-cols-sm-1 row-cols-md-3 row-cols-lg-4 g-4" id="news-container">
+        <div class="row g-4" id="news-container">
             {% for news in news_list %}
-                <div class="col col-card">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
                         <div class="card h-100 border-0 overflow-hidden">
                             <img src="{{news.image.url}}" class="card-img-top" alt="{{news.title}}">

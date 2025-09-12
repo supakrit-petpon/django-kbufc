@@ -19,7 +19,7 @@
           NEWS
         </a>
       </li>
-      <li class="nav-item {% if 'fixtures' in request.path %}active{% endif %}" data-target="fixtures-nav-panel">
+      <li class="nav-item {% if 'fixtures' in request.path or 'result' in request.path %}active{% endif %}" data-target="fixtures-nav-panel">
         <a class="d-flex align-items-center py-3 px-2 m-0">
           FIXTURES
         </a>
@@ -34,6 +34,7 @@
           ABOUT
         </a>
       </li>
+      
       
       <div id="news-nav-panel" class="nav-panel">
           <div class="nav-panel-section">
@@ -99,7 +100,7 @@
                     {% for team_type in TEAM_TYPES %}
                       <div class="nav-panel-content">
                           <strong class="nav-panel-title">{{team_type|upper}}</strong>
-                          <a href="#">
+                          <a href="{% url "players" team_type=team_type %}">
                             <span class="nav-panel-item">Players</span>
                           </a>
                           <a href="#">
@@ -121,6 +122,5 @@
                   </a>
           </div>
       </div>
-  </ul>
 </nav>
 

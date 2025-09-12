@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navItems = document.querySelectorAll(".nav-item");
   const allNavPanels = document.querySelectorAll(".nav-panel");
-
+  
   navItems.forEach((item) => {
     const targetPanelId = item.dataset.target;
     const targetPanel = document.getElementById(targetPanelId);
@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetPanel) {
         targetPanel.style.display = "flex";
       }
+
     });
 
     // ซ่อน panel เมื่อเมาส์ออกจากเมนู หรือ panel

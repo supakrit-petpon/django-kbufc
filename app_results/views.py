@@ -44,7 +44,6 @@ class ResultsViews(TemplateView):
                     }
                     match_list.append(matchs)
 
-                
                 matches_by_month = defaultdict(list)
                 for match in match_list:
                     match_month = match['match'].match_datetime.strftime("%B %Y")

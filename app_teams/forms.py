@@ -7,20 +7,20 @@ class PlayerForm(forms.ModelForm):
  
     class Meta:
         model = Player
-        fields = ['first_name', 'last_name', 'nationality', 'gender', 'position', 'shirt_number', 'date_of_birth',
-                  'personal_info', 'profile_image', 'details_image1', 'details_image2', 'is_stay', 'team']
+        fields = ['first_name', 'last_name', 'nationality', 'gender', 'joined_date', 'position', 'shirt_number', 'date_of_birth',
+                  'personal_info', 'profile_image', 'details_image1', 'is_stay', 'team']
         labels = {
             'first_name': 'ชื่อ',
             'last_name': 'นามสกุล',
             'nationality': 'สัญชาติ',
             'gender': 'เพศ',
+            'joined_date': 'วันที่เข้าร่วมทีม',
             'position': 'ตำแหน่ง',
             'shirt_number': 'หมายเลขเสื้อ',
             'date_of_birth': 'วัน/เดือน/ปีเกิด',
             'personal_info': 'ประวัติส่วนตัว',
             'profile_image': 'รูปโปรไฟล์(แสดงในหน้าแมตช์แข่่งขัน)',
             'details_image1': 'รูปที่ 1(แสดงในหน้าข้อมูลนักเตะ)',
-            'details_image2': 'รูปที่ 2(แสดงในหน้าข้อมูลนักเตะ)',
             'is_stay': 'ยังอยู่กับทีม',
             'team': 'ทีม'
         }

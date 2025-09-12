@@ -11,10 +11,12 @@ class Match(models.Model):
 
     MATCH_STATUS = [
         ('ns', 'การแข่งขันยังไม่เริ่ม'),
-        ('in', 'กำลังแข่งขัน'),
+        ('in-ht', 'กำลังแข่งขันครึ่งแรก'),
         ('ht', 'หมดครึ่งเวลาแรก'),
+        ('in-sd', 'กำลังแข่งขันครึ่งหลัง'),
         ('ft', 'จบเกม'),
-        ('ex', 'ต่อเวลาพิเศษ')
+        ('in-ex', 'กำลังแข่งขันต่อเวลาพิเศษ'),
+        ('ft-ex', 'จบเกมแบบต่อเวลาพิเศษ')
     ]
     competition_season = models.ForeignKey(CompetitionSeason, related_name="competition_matches", on_delete=models.CASCADE)
     home_team = ChainedForeignKey(
@@ -38,7 +40,8 @@ class Match(models.Model):
         on_delete=models.CASCADE,
     )
     match_datetime = models.DateTimeField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
-    match_status = models.CharField(max_length=2, choices=MATCH_STATUS, default='ns')
+    match_status = models.CharField(max_length=10, choices=MATCH_STATUS, default='ns')
+    match_extra_time = models.PositiveSmallIntegerField(null=True, blank=True, help_text="ถ้าไม่มีการทดเวลาไม่ต้องใส่")
     stadium = models.CharField(max_length=100)
     match_image = models.ImageField(null=True, blank=True, upload_to="matchs/", help_text="สามารถใส่หลังจบแมตช์ได้")
     home_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ")

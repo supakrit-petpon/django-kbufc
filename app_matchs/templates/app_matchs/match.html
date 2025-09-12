@@ -1,6 +1,6 @@
 {% extends 'app_general/components/base.html' %}
 {% load static %}
-{% load yellow_red_card_filter %}
+{% load get_dict_key %}
 {% block site_title %}MATCH {{match.home_team.team.acronym|upper}} vs {{match.away_team.team.acronym|upper}}{% endblock %}
 {% block content %}
 

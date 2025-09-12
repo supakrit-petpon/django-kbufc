@@ -35,9 +35,14 @@ class Team(models.Model):
         verbose_name = 'ทีม'
         unique_together = ('id', 'team_type')
 
-
     def __str__(self):
         return f'{self.name} ({self.team_type})'
+    
+    def save(self, *args, **kwargs):
+        self.name = self.name.upper()
+        self.acronym = self.acronym.upper()
+        super().save(*args, **kwargs)
+    
 
 class Player(models.Model):
     GENDER = [
@@ -57,11 +62,12 @@ class Player(models.Model):
     gender = models.CharField(max_length=5, choices=GENDER, default='men')
     date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
     shirt_number = models.IntegerField()
+    joined_date = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
     position = models.CharField(max_length=20, choices=POSITION)
     personal_info = models.TextField()
     profile_image = models.ImageField(blank=True, null=True, upload_to="players/profile/")
     details_image1 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
-    details_image2 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
+    # details_image2 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
     is_stay = models.BooleanField(default=True)
     team = models.ForeignKey(Team, on_delete=models.CASCADE)
 
@@ -75,6 +81,10 @@ class Player(models.Model):
         if not self.slug:
             full_name = ' '.join([self.first_name, self.last_name])
             self.slug = slugify(full_name)
+            
+        self.first_name = self.first_name.upper()
+        self.last_name = self.last_name.upper()
+
         super().save(*args, **kwargs)
 
 class Staff(models.Model):
@@ -108,4 +118,8 @@ class Staff(models.Model):
         if not self.slug:
             full_name = ' '.join([self.first_name, self.last_name])
             self.slug = slugify(full_name)
+
+        self.first_name = self.first_name.upper()
+        self.last_name = self.last_name.upper()
+
         super().save(*args, **kwargs)

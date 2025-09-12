@@ -16,19 +16,34 @@ document.addEventListener("DOMContentLoaded", () => {
       if (pathParts.length >= 3 && !isNaN(parseInt(pathParts[2]))) {
         currentYear = `/${pathParts[2]}`;
       }
-      if(pathParts[0] == "fixtures"){
+      if (pathParts[0] == "fixtures") {
         const newUrl = `/fixtures/${selectedTeamType}${currentYear}/`;
         window.location.href = newUrl;
-      }else{
+      } else if (pathParts[0] == "results") {
         const newUrl = `/results/${selectedTeamType}${currentYear}/`;
         window.location.href = newUrl;
+      } else if (pathParts[0] == "teams") {
+
+        const currentPath = window.location.pathname;
+        const pathParts = currentPath
+          .split("/")
+          .filter((part) => part.length > 0);
+          if (pathParts[1] == "players"){
+            //Players Page
+            const newUrl = `/teams/players/${selectedTeamType}`;
+            window.location.href = newUrl;
+            
+          }else if(pathParts[1] == "staffs"){
+            const newUrl = `/teams/staffs/${selectedTeamType}`;
+            window.location.href = newUrl;
+          }
       }
     });
   }
 });
 // <--> end
 
-//  season dropdown
+// season dropdown
 document.addEventListener("DOMContentLoaded", () => {
   const seasonDropdown = document.getElementById("season-dropdown");
 
@@ -59,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-//  competitions dropdown
+// competitions dropdown
 document.addEventListener("DOMContentLoaded", () => {
   const competitionDropdown = document.getElementById("competition-dropdown");
 
@@ -70,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const pathParts = currentPath.split("/").filter((part) => part.length > 0);
 
       let teamType = "";
-      let season = ""; // เปลี่ยนชื่อตัวแปรให้ตรงกับที่คุณต้องการ
+      let season = "";
 
       // ตรวจสอบความยาวของ path เพื่อดึงค่า teamType และ season
       if (pathParts.length > 1) {
@@ -106,3 +121,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+
+//player details start_year dropdown
+document.addEventListener('DOMContentLoaded', () =>{
+  const playerDetailsSeasonDropdown = document.getElementById(
+    "player-details-season-dropdown"
+  );
+  if (playerDetailsSeasonDropdown) {
+    playerDetailsSeasonDropdown.addEventListener('change', (event) =>{
+      selectedSeason = event.target.value;
+      const currentPath = window.location.pathname;
+      const pathParts = currentPath
+        .split("/")
+        .filter((part) => part.length > 0);
+
+      let player_slug = '';
+    
+      
+      player_slug = pathParts[3];
+      const team_type = pathParts[2];
+      
+      const newUrl = `/teams/players/${team_type}/${player_slug}/${selectedSeason}`
+      window.location.href = newUrl;
+    })
+  }
+})
+
+//player details competition dropdown
+document.addEventListener('DOMContentLoaded', () =>{
+  const playerDetailsCompetitionDropdown = document.getElementById(
+    "player-details-competition-dropdown"
+  );
+  const selectSeasonDropdown = document.getElementById(
+    "player-details-season-dropdown"
+  );
+  if (playerDetailsCompetitionDropdown) {
+    playerDetailsCompetitionDropdown.addEventListener("change", (event) => {
+      selectedCompetition = event.target.value;
+      season = selectSeasonDropdown.value;
+
+      const currentPath = window.location.pathname;
+      const pathParts = currentPath
+        .split("/")
+        .filter((part) => part.length > 0);
+
+      let player_slug = pathParts[3];
+      let team_type = pathParts[2];
+
+      const newUrl = `/teams/players/${team_type}/${player_slug}/${season}/${selectedCompetition}`;
+      window.location.href = newUrl;
+
+    });
+  }
+})

@@ -10,7 +10,7 @@
     </div>
 </section>
 <section class="content-container content-container-narrow mt-3">
-    <div class="content-panel-section d-flex justify-content-between">
+    <div class="container-fluid container-lg content-panel-section d-flex justify-content-between">
         <div class="content-panel-left-container align-content-center">
             <p class="d-inline-block m-0">
                 <img src="{% static "app_general/kbu-logo.png" %}" class="news-author-img me-1">
@@ -26,8 +26,8 @@
 <section class="content-section content-section-single content-section-news bg-white">   
     <div class="content-container content-section-single content-container-narrow">
         <p class="heading">{{news.title}}</p>
-        <p class="paragraph">{{news.sub_title}}</p>
-        <p class="paragraph">{{news.description}}</p>
+        <p class="paragraph text-justify">{{news.sub_title}}</p>
+        <p class="paragraph text-justify">{{news.description}}</p>
     </div>
 </section>
 {% endblock %}
