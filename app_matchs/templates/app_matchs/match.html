@@ -14,8 +14,8 @@
     </div>
 </section>
 {% endif %}
-<section class="content-section py-5 px-5">
-    <div class="content-container content-container-narrow d-flex flex-column justify-content-center align-items-center">
+<section class="container-fluid container-md py-5 px-5">
+    <div class="match-content content-container content-container-narrow d-flex flex-column justify-content-center align-items-center">
         <p>{{match.competition_season.competition.name}}</p>
         <h6>{{match.match_datetime|date:"l d F Y"}}</h6>
         <div class="match-status-container w-25 d-flex justify-content-center align-align-items-center mb-3">
@@ -48,7 +48,7 @@
                 <p class="fs-4">{{match.away_team.team.acronym}}</p>
             </div>
         </div>
-        <div class="match-score-info-section d-flex justify-content-center w-100 gap-5 mb-5">
+        <div class="match-score-info-section d-flex justify-content-center w-100 gap-5 mb-3">
             {% if "kasem" in match.home_team.team.name|lower %}
             <div class="match-score-player d-flex flex-column gap-1">
                 {% for score in our_score_list %}
@@ -171,7 +171,7 @@
                             </div>
                             {% endif %}
                         {% endfor %}
-                        
+                    
                         {% if player_cards|get_item:player.id == 'yellow-red' %}
                             <div class="yellow-red-card"><div class="red-card"></div></div>
                         {% elif player_cards|get_item:player.id == 'red' %}

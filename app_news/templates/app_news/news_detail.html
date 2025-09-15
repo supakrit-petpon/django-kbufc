@@ -4,9 +4,8 @@
 {% block site_title %}{{news.title}}{% endblock %}
 {% block content %}
 <section class="banner row-col-1 align-content-end" style="--bg-url: url('{{news.image.url}}');">
-    <div class="gradient ps-5">
-        <h2 class="item-title news-item m-0">NEWS</h2>
-        <h1 class="item-title news-item m-0">{{news.title}}</h1>
+    <div class="gradient">
+        <h1 class="item-title news-item-title m-0">{{news.title}}</h1>
     </div>
 </section>
 <section class="content-container content-container-narrow mt-3">

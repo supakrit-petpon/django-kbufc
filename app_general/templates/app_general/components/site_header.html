@@ -7,120 +7,225 @@
     <img src="{% static "app_general/grandsport-logo-white.png" %}">
   </span>
 </header>
-<nav class="nav d-flex justify-content-start h-75">
-  <ul class="nav-list">
+<nav class="nav">
+  <ul class="nav-list d-flex justify-content-between justify-content-xl-start align-items-xl-center">
       <li class="nav-item-logo">
         <a href="{% url "home" %}">
             <img src="{% static "app_general/kbu-logo.png" %}">
         </a>
       </li>
-      <li class="nav-item {% if 'news' in request.path %}active{% endif %}" data-target="news-nav-panel">
+      {% comment %} xl header nav {% endcomment %}
+      <li class="nav-item d-none d-xl-flex {% if 'news' in request.path %}active{% endif %}" data-target="news-nav-panel">
         <a class="d-flex align-items-center py-3 px-2 m-0 ">
           NEWS
         </a>
       </li>
-      <li class="nav-item {% if 'fixtures' in request.path or 'result' in request.path %}active{% endif %}" data-target="fixtures-nav-panel">
+      <li class="nav-item d-none d-xl-flex {% if 'fixtures' in request.path or 'result' in request.path %}active{% endif %}" data-target="fixtures-nav-panel">
         <a class="d-flex align-items-center py-3 px-2 m-0">
           FIXTURES
         </a>
       </li>
-      <li class="nav-item {% if 'teams' in request.path %}active{% endif %}" data-target="teams-nav-panel">
+      <li class="nav-item d-none d-xl-flex {% if 'teams' in request.path %}active{% endif %}" data-target="teams-nav-panel">
         <a class="d-flex align-items-center py-3 px-2 m-0">
           TEAMS
         </a>
       </li>
-      <li class="nav-item {% if 'about' in request.path %}active{% endif %}">
+      <li class="nav-item d-none d-xl-flex {% if 'about' in request.path %}active{% endif %}">
         <a class="d-flex align-items-center py-3 px-2 m-0">
           ABOUT
         </a>
       </li>
-      
-      
-      <div id="news-nav-panel" class="nav-panel">
-          <div class="nav-panel-section">
-              <div class="nav-panel-content">
-                <strong class="nav-panel-title">NEWS</strong>
-                  <a href="{% url "news" %}">
-                    <span class="nav-panel-item">All Recent News</span>
-                  </a>
+
+      {% comment %} toggle sidebar btn {% endcomment %}
+      <button class="toggle-sidebar-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+        <span class="material-symbols-outlined text-white">
+        menu
+        </span>
+      </button>
+  </ul>
+  {% comment %} xl header nav {% endcomment %}
+  <div id="news-nav-panel" class="nav-panel">
+      <div class="nav-panel-section">
+          <div class="nav-panel-content">
+            <strong class="nav-panel-title">NEWS</strong>
+              <a href="{% url "news" %}">
+                <span class="nav-panel-item">All Recent News</span>
+              </a>
+            {% for team_type in TEAM_TYPES %}
+              {% if team_type %}
+                <a href="{% url "new_team_type" team_type=team_type %}">
+                  <span class="nav-panel-item">{{team_type|capfirst}}</span>
+                </a>
+              {% else %}
+                <br>
+              {% endif %}
+            {% endfor %}
+          </div>
+      </div>
+      <div class="nav-panel-social-section">
+            <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
+            <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+            </a>
+            <a href="https://www.instagram.com/kbufc_official/">
+              <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+            </a>
+            <a href="https://www.tiktok.com/@kbufc">
+              <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+            </a>
+      </div>
+  </div>
+  <div id="fixtures-nav-panel" class="nav-panel">
+      <div class="nav-panel-section">
+              {% if TEAM_TYPES %}
                 {% for team_type in TEAM_TYPES %}
-                  {% if team_type %}
-                    <a href="{% url "new_team_type" team_type=team_type %}">
-                      <span class="nav-panel-item">{{team_type|capfirst}}</span>
-                    </a>
-                  {% else %}
-                    <br>
-                  {% endif %}
+                  <div class="nav-panel-content">
+                      <strong class="nav-panel-title">{{team_type|upper}}</strong>
+                      <a href="{% url "fixtures" team_type=team_type start_year=LATEST_YEAR %}">
+                        <span class="nav-panel-item">Fixtures</span>
+                      </a>
+                      <a href="{% url "results" team_type=team_type start_year=LATEST_YEAR %}">
+                        <span class="nav-panel-item">Results</span>
+                      </a>
+                  </div>
                 {% endfor %}
-              </div>
-          </div>
-          <div class="nav-panel-social-section">
-                <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-                <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
-                </a>
-                <a href="https://www.instagram.com/kbufc_official/">
-                  <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
-                </a>
-                <a href="https://www.tiktok.com/@kbufc">
-                  <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
-                </a>
-          </div>
+              {% endif %}
       </div>
-      <div id="fixtures-nav-panel" class="nav-panel">
-          <div class="nav-panel-section">
-                  {% if TEAM_TYPES %}
-                    {% for team_type in TEAM_TYPES %}
-                      <div class="nav-panel-content">
-                          <strong class="nav-panel-title">{{team_type|upper}}</strong>
-                          <a href="{% url "fixtures" team_type=team_type start_year=LATEST_YEAR %}">
-                            <span class="nav-panel-item">Fixtures</span>
-                          </a>
-                          <a href="{% url "results" team_type=team_type start_year=LATEST_YEAR %}">
-                            <span class="nav-panel-item">Results</span>
-                          </a>
-                      </div>
-                    {% endfor %}
-                  {% endif %}
-          </div>
-          <div class="nav-panel-social-section">
-                  <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-                  <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
-                  </a>
-                  <a href="https://www.instagram.com/kbufc_official/">
-                    <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
-                  </a>
-                  <a href="https://www.tiktok.com/@kbufc">
-                    <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
-                  </a>
-          </div>
+      <div class="nav-panel-social-section">
+              <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
+              <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+              </a>
+              <a href="https://www.instagram.com/kbufc_official/">
+                <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+              </a>
+              <a href="https://www.tiktok.com/@kbufc">
+                <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+              </a>
       </div>
-      <div id="teams-nav-panel" class="nav-panel">
-          <div class="nav-panel-section">
-                  {% if TEAM_TYPES %}
-                    {% for team_type in TEAM_TYPES %}
-                      <div class="nav-panel-content">
-                          <strong class="nav-panel-title">{{team_type|upper}}</strong>
-                          <a href="{% url "players" team_type=team_type %}">
-                            <span class="nav-panel-item">Players</span>
-                          </a>
-                          <a href="#">
-                            <span class="nav-panel-item">Staffs</span>
-                          </a>
-                      </div>
-                    {% endfor %}
-                  {% endif %}
-          </div>
-          <div class="nav-panel-social-section">
-                  <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-                  <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
-                  </a>
-                  <a href="https://www.instagram.com/kbufc_official/">
-                    <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
-                  </a>
-                  <a href="https://www.tiktok.com/@kbufc">
-                    <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
-                  </a>
-          </div>
+  </div>
+  <div id="teams-nav-panel" class="nav-panel">
+      <div class="nav-panel-section">
+              {% if TEAM_TYPES %}
+                {% for team_type in TEAM_TYPES %}
+                  <div class="nav-panel-content">
+                      <strong class="nav-panel-title">{{team_type|upper}}</strong>
+                      <a href="{% url "players" team_type=team_type %}">
+                        <span class="nav-panel-item">Players</span>
+                      </a>
+                      <a href="#">
+                        <span class="nav-panel-item">Staffs</span>
+                      </a>
+                  </div>
+                {% endfor %}
+              {% endif %}
       </div>
+      <div class="nav-panel-social-section">
+              <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
+              <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+              </a>
+              <a href="https://www.instagram.com/kbufc_official/">
+                <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+              </a>
+              <a href="https://www.tiktok.com/@kbufc">
+                <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+              </a>
+      </div>
+  </div>
+
+  {% comment %} sidebar panel {% endcomment %}
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header">
+      <a href="{% url "home" %}">
+          <img src="{% static "app_general/kbu-logo.png" %}" class="side-nav-logo">
+      </a>
+      <button type="button" class="btn-close side-nav-btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav-offcanvas-list py-4">
+        <li class="px-1 py-3 d-flex justify-content-between">
+          <a href="{% url "home" %}">Home</a>
+        </li>
+        <li class="px-1 py-3">
+          <button class="side-bar-item submenu-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#newsCollapse" aria-expanded="false" aria-controls="newsCollapse">
+            News
+            <span class="material-symbols-outlined ms-auto">chevron_right</span>
+          </button>
+          <div class="collapse" id="newsCollapse">
+            <div class="collapse-item d-flex flex-column mt-3 gap-3">
+              <a href="{% url "news" %}">
+              <span class="nav-panel-item">All Recent News</span>
+              </a>
+              {% for team_type in TEAM_TYPES %}   
+                <a href="{% url "new_team_type" team_type=team_type %}">
+                  <span class="nav-panel-item">{{team_type|capfirst}}</span>
+                </a>
+              {% empty %}
+              <br>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="px-1 py-3">
+          <button class="side-bar-item submenu-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fixturesCollapse" aria-expanded="false" aria-controls="fixturesCollapse">
+            Fixtures
+            <span class="material-symbols-outlined ms-auto">chevron_right</span>
+          </button>
+          <div class="collapse" id="fixturesCollapse">
+            <div class="collapse-item d-flex flex-column mt-3 gap-3">
+              {% for team_type in TEAM_TYPES %}
+                  <div class="nav-panel-content mb-3">
+                      <strong class="nav-panel-title">{{team_type|capfirst}}</strong>
+                      <a href="{% url "fixtures" team_type=team_type start_year=LATEST_YEAR %}">
+                        <span class="nav-panel-item">Fixtures</span>
+                      </a>
+                      <a href="{% url "results" team_type=team_type start_year=LATEST_YEAR %}">
+                        <span class="nav-panel-item">Results</span>
+                      </a>
+                  </div>
+              {% empty %}
+              <br>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="px-1 py-3">
+          <button class="side-bar-item submenu-toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teamsCollapse" aria-expanded="false" aria-controls="teamsCollapse">
+            Teams
+            <span class="material-symbols-outlined ms-auto">chevron_right</span>
+          </button>
+          <div class="collapse" id="teamsCollapse">
+            <div class="collapse-item d-flex flex-column mt-3 gap-3">
+              {% for team_type in TEAM_TYPES %}
+                  <div class="nav-panel-content mb-3">
+                      <strong class="nav-panel-title">{{team_type|upper}}</strong>
+                      <a href="{% url "players" team_type=team_type %}">
+                        <span class="nav-panel-item">Players</span>
+                      </a>
+                      <a href="#">
+                        <span class="nav-panel-item">Staffs</span>
+                      </a>
+                  </div>
+                {% empty %}
+                <br>
+                {% endfor %}
+            </div>
+          </div>
+        </li>
+        <li class="px-1 py-3 d-flex justify-content-between">
+          <a href="{% url "home" %}">About</a>
+        </li>
+      </ul>
+      <div class="nav-panel-social-section">
+        <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
+        <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+        </a>
+        <a href="https://www.instagram.com/kbufc_official/">
+          <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+        </a>
+        <a href="https://www.tiktok.com/@kbufc">
+          <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+        </a>
+      </div>
+    </div>
+  </div>
 </nav>
 

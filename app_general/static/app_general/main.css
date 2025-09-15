@@ -159,6 +159,7 @@ a:hover{
     font-size: 24px;
     font-weight: 700;
     color: #1a1a1a;
+    padding-top: 5px;
 }
 .banner {
     position: relative;
@@ -170,7 +171,7 @@ a:hover{
     width: 100%;
 }
 .gradient{
-    padding: 60px 15px 60px 15px;
+    height: 30vh;
     background: linear-gradient(to top,
                 rgba(0, 0, 0, 0.372) 50%,
                 /* เริ่มสีดำตรงกลาง */
@@ -182,6 +183,7 @@ a:hover{
                 rgba(0, 0, 0, 0.069) 100%
                 /* ขาวด้านบน */
             );
+    position: relative;
 }
 .heading{
     font-family: 'Source Sans 3', sans-serif;
@@ -195,7 +197,7 @@ a:hover{
     color: #1a1a1a;
 }
 hr.solid {
-    border-top: 0.1px solid rgb(0, 0, 0, 0.17);
+    border-top: 0.1px solid rgb(0, 0, 0, 1);
 }
 .card-img-top {
     width: 100%;
@@ -229,9 +231,6 @@ hr.solid {
 .load-more-section button:hover{
     background-color: #6e6e6e;
 }
-.text-grey{
-    color: #A3A3A3;
-}
 /* Site header */
 .primary-header{
     background-color: #231F20;
@@ -246,7 +245,6 @@ hr.solid {
     /* เลื่อนขึ้นซ่อน */
     transform: translateY(-100%);
 }
-
 /* nav-bar */
 .nav{
     background-color: #E46B03;
@@ -254,12 +252,15 @@ hr.solid {
     position: sticky;
     top: 0;
     z-index: 100;
+    height: 75px;
+    padding: 0 .5rem;
 }
 .nav-list{
     list-style: none;
-    display: flex;
     margin: 0;
     padding: 0;
+    height: 100%;
+    width: 100%;
 }
 .nav-item{
     cursor: pointer;
@@ -276,12 +277,12 @@ hr.solid {
     display: inline-block;
 }
 .nav-item-logo{
-    margin-left: 10px;
-    width: 72px;
-    height: 72px;
+    min-width: 72px;
+    height: 100%;
 }
-.nav-item-logo img{
+.nav-item-logo a img  , .nav-item-logo a{
     width: 100%;
+    height: 100%;
 }
 .nav-item::after {
     content: '';
@@ -290,7 +291,7 @@ hr.solid {
     background-color: white;
     position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: -10px;
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.3s ease-in-out;
@@ -308,12 +309,13 @@ hr.solid {
     background-color: white;
     position: absolute;
     left: 0;
-    bottom: 0;
+    bottom: -10px;
 }
 /* nav-panel */
 .nav-panel {
     position: absolute;
-    top: 72px;
+    top: 74px;
+    left: 0;
     background: white;
     flex-grow: 1;
     padding: 15px 90px;
@@ -339,6 +341,7 @@ hr.solid {
 .nav-panel-content{
     display: flex;
     flex-direction: column;
+    gap: 8px;
 }
 .nav-panel-title {
     margin-bottom: 16px;
@@ -378,6 +381,79 @@ hr.solid {
     width: 32px;
     height: 32px;
 }
+.toggle-sidebar-btn{
+    background-color: transparent;
+    border: none;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+.toggle-sidebar-btn span{
+    font-size: 2rem;
+}
+
+
+/* Side nav panel */
+.offcanvas{
+    max-width: 95vw;
+    font-size: .875rem;
+}
+.offcanvas-header{
+    margin: 30px 15px 0px 15px;
+    padding: 0;
+    padding-bottom: 16px;
+    border-bottom: .5px solid #A3A3A3;
+}
+.side-nav-logo{
+    height: 4rem;
+    width: 4rem;
+}
+.offcanvas-body{
+    padding: 0px 15px;
+}
+ul.nav-offcanvas-list{
+
+    border-bottom: .5px solid #A3A3A3;
+}
+.offcanvas-body ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+.offcanvas-body .side-bar-item{
+    appearance: none;
+    all: unset;
+    cursor: pointer;
+    width: 100%;
+    padding: 0px;
+    display: flex;
+    background-color: transparent;
+    border: none;
+    text-decoration: none;
+}
+
+.submenu-toggle .material-symbols-outlined {
+    transition: transform 0.3s ease-in-out;
+}
+
+.submenu-toggle:not(.collapsed) .material-symbols-outlined {
+    transform: rotate(90deg);
+}
+.submenu-toggle:has(.collapsed) .material-symbols-outlined {
+    transform: rotate(0deg);
+}
+.collapse-item a span{
+    font-size: .75rem;
+}
+.collapse-item a span:hover{
+    color: #E46B03;
+}
+.collapse-item .nav-panel-content .nav-panel-title{
+    font-size: .75rem;
+    margin: 0;
+}
+
 
 /* Site footer */
 .site-footer {
@@ -426,7 +502,7 @@ hr.solid {
 }
 
 .card{
-    border-radius: 16px;
+    border-radius: 0px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
 }
@@ -434,9 +510,9 @@ hr.solid {
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
 
-.card-items-title{
+.card-items-title h5{
     font-weight: 600;
-    font-size: 16px;
+    font-size: 18px;
 }
 .card-items-sub_title{
     font-size: 16px;
@@ -453,6 +529,7 @@ hr.solid {
 .card-img-top{
     width: 100%;
     height: 200px;
+    object-position: center;
     transition: transform 1s;
 }
 .player-img-top{
@@ -495,8 +572,15 @@ hr.solid {
 .content-section-news{
     padding: 16px 16px;
 }
+.news-item-title {
+    position: absolute;
+    top: 1;
+    left: 0;
+    bottom: 32px;
+    padding: 0px 0px 16px 32px;
+}
 /* filter-section */
-.filter-section{
+.filter-section, .filter-section-news{
     font-size: .875rem;
 }
 .filter-left-item{
@@ -540,11 +624,15 @@ hr.solid {
     padding: 10px 34px 10px 15px;
     color:#6e6e6e;
     background-color: #ececec;
+    
 }
 .filter-right-content select:hover {
     border: .5px solid #4f4f4f;
 }
-
+.filter-right-content select:focus {
+    border: .5px solid #4f4f4f;
+    outline: none;
+}
 /* fixtures */
 .month-title{
     border-bottom: .5px solid #A3A3A3;
@@ -641,85 +729,6 @@ hr.solid {
 .home-score p:nth-child(2),
 .away-score p:nth-child(2) {
     font-size: 1.1rem;
-}
-@media screen and (max-width: 991px) {
-    /* fixtures and results */
-    .month-title h5{
-        font-size: 1rem;
-    }
-    .match-card-info-title span{
-        font-size: .875rem;
-    }
-    .team-logo{
-        height: 32px;
-        width: 32px;
-    }
-    .home-team p, .away-team p, match-card-time p{
-        font-size: .875rem;
-    }
-    .home-team, .away-team{
-        flex-direction: row-reverse;
-    }
-    .match-card-time{
-        height: 45px;
-    }
-    .home-score,
-    .away-score{
-        height: 45px;
-        width: 29px;
-    }
-    .home-score p:nth-child(1), .away-score p:nth-child(1){
-        font-size: .875rem;
-    }
-    .home-score p:nth-child(2),
-    .away-score p:nth-child(2) {
-        font-size: .75rem;
-    }
-    .match-card-time p {
-        font-size: .875rem;
-    }
-    .filter-right-content, .filter-right-content select{
-        width: 100%;
-    }
-    .match-review i{
-        font-size: .75rem;
-    }
-    .match-review span{
-        font-size: 1rem;
-    }
-}
-@media screen and (max-width: 700px) {
-    /* fixtures and results */
-    .filter-right-section {
-        flex-wrap: wrap;
-    }
-    .filter-right-content{
-        width: 45% !important;
-        flex-grow: 1;
-    }
-    .filter-right-content:nth-child(3) {
-        width: 100% !important;
-    }
-
-}
-@media screen and (max-width: 333px) {
-    /* fixtures and results */
-    .filter-right-section {
-        flex-wrap: wrap;
-    }
-    .filter-right-content {
-        width: 100% !important;
-    }
-    .home-team{
-        flex-direction: column-reverse;
-    }
-    .away-team{
-        flex-direction: column;
-    }
-    /* home */
-    .news-grid-title a{
-        display: none;
-    }
 }
 
 /* match details */
@@ -918,9 +927,172 @@ hr.solid {
     object-position: center;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 991px) {
+    /* fixtures and results */
+    .month-title h5 {
+        font-size: 1rem;
+    }
+
+    .match-card-info-title span {
+        font-size: .875rem;
+    }
+
+    .team-logo {
+        height: 32px;
+        width: 32px;
+    }
+
+    .home-team p,
+    .away-team p,
+    match-card-time p {
+        font-size: .875rem;
+    }
+
+    .home-team,
+    .away-team {
+        flex-direction: row-reverse;
+    }
+
+    .match-card-time {
+        height: 45px;
+    }
+
+    .home-score,
+    .away-score {
+        height: 45px;
+        width: 29px;
+    }
+
+    .home-score p:nth-child(1),
+    .away-score p:nth-child(1) {
+        font-size: .875rem;
+    }
+
+    .home-score p:nth-child(2),
+    .away-score p:nth-child(2) {
+        font-size: .75rem;
+    }
+
+    .match-card-time p {
+        font-size: .875rem;
+    }
+
+    .filter-right-content,
+    .filter-right-content select {
+        width: 100%;
+    }
+
+    .match-review i {
+        font-size: .75rem;
+    }
+
+    .match-review span {
+        font-size: 1rem;
+    }
+    .match-status-container {
+        width: 25% !important;
+    }
+
+    .match-status-container p {
+        font-size: 2.25rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .news-item-title{
+        font-size: 2rem !important;
+    }
+    .empty-items-section p {
+        font-size: .875rem !important;
+    }
+
+    .content-title {
+        font-size: 1rem;
+    }
+
+    .more-news {
+        font-size: .875rem;
+    }
+
     .filter-section {
-       display: flex;
-       flex-direction: column;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* fixtures and results */
+    .filter-right-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-right-content {
+        width: 45% !important;
+        flex-grow: 1;
+    }
+
+    .filter-right-content:nth-child(3) {
+        width: 100% !important;
+    }
+
+    /* match details */
+    .match-content p {
+        font-size: .75rem;
+        text-align: center;
+    }
+
+    .match-content h6 {
+        font-size: .875rem;
+        text-align: center;
+    }
+
+    .match-team-logo {
+        height: 60px;
+        width: 60px;
+    }
+
+    .match-score-container p {
+        font-size: 1.25rem;
+    }
+
+    .player-score span:nth-child(2) {
+        font-size: .875rem;
+    }
+
+    .player-score span:nth-child(1) {
+        padding-top: 2.5px;
+        font-size: 1rem;
+    }
+
+    .match-pen-score p {
+        font-size: .75rem;
+    }
+}
+
+@media screen and (max-width: 333px) {
+
+    /* fixtures and results */
+    .filter-right-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-right-content {
+        width: 100% !important;
+    }
+
+    .home-team {
+        flex-direction: column-reverse;
+    }
+
+    .away-team {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 1199px) {
+    .nav{
+        height: 60px;
+    }
+    .nav-item-logo{
+        height: 100%;
+        max-width: 46px;
     }
 }

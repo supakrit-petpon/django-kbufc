@@ -7,18 +7,17 @@
     <h1 class="item-title">WE'RE READY FOR NEXT SEASON</h1>
     <h3 class="item-title">SEE YOU SOON ON 2025/2026</h3>
 </section>
-<section class="container-fluid content-section-single py-5 px-5">
+<section class="container-fluid container-md content-section-single py-5 px-3 ">
     <div class="news-grid-title d-flex justify-content-between align-items-end-0 mb-3">
         <h3 class="content-title m-0">ALL NEWS</h3>
-
         <a href="{% url "news" %}" class="text-decoration-none position-relative">
-            <p class="position-relative m-0">MORE NEWS</p>
+            <p class="more-news position-relative  m-0">MORE NEWS</p>
         </a>
     </div>
     {% if news_list %}
     <div class="row g-4">
         {% for news in news_list %}
-            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="col-12 col-md-4">
                 <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
                     <div class="card h-100 border-0 overflow-hidden">
                         <img src="{{ news.image.url }}" class="card-img-top" alt="{{news.title}}" >

@@ -3,7 +3,7 @@
 {% load short_time %}
 {% block site_title %}LASTEST NEWS{% endblock %}
 {% block content %}
-<div class="filter-section d-flex align-items-center w-100 pt-3 pb-2 px-5">
+<div class="filter-section-news d-flex align-items-center justify-content-start w-100 pt-3 pb-2 px-5">
     <div class="filter-left-section d-flex gap-5">
             <a href="{% url "news" %}" class="filter-left-item {% if not selected_team_type %}active{% endif %}">
                 All NEWS
@@ -15,39 +15,37 @@
         {% endfor %}
     </div>
 </div>
-<section class="content-section content-section-single py-5 px-5">
-    <div class="content-container">
-        {% if news_list %}
-        <div class="row g-4" id="news-container">
-            {% for news in news_list %}
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
-                        <div class="card h-100 border-0 overflow-hidden">
-                            <img src="{{news.image.url}}" class="card-img-top" alt="{{news.title}}">
-                            <div class="card-body d-flex flex-column">
-                                <h5 class="card-title card-items-title">{{news.title}}</h5>
-                                <p class="card-text card-items-sub_title">{{news.sub_title}}</p>
-                                <p class="card-text mt-auto">
-                                    <span class="card-stat-text">{{ news.created_at|short_timesince }}</span>
-                                    <span class="card-stat-text">|</span>
-                                    <span class="card-stat-text">news</span>
-                                </p>
-                            </div>
+<section class="container-fluid container-lg content-section-single py-5 px-3 ">
+    {% if news_list %}
+    <div class="row g-4" id="news-container">
+        {% for news in news_list %}
+            <div class="col-12 col-sm-6 col-lg-4">
+                <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
+                    <div class="card h-100 border-0 overflow-hidden">
+                        <img src="{{news.image.url}}" class="card-img-top" alt="{{news.title}}">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title card-items-title">{{news.title}}</h5>
+                            <p class="card-text card-items-sub_title">{{news.sub_title}}</p>
+                            <p class="card-text mt-auto">
+                                <span class="card-stat-text">{{ news.created_at|short_timesince }}</span>
+                                <span class="card-stat-text">|</span>
+                                <span class="card-stat-text">news</span>
+                            </p>
                         </div>
-                    </a>
-                </div>
-            {% endfor %}
-        </div>   
-        {% if has_next %}
-            <div class="load-more-section text-center">
-                <button id="load-more-btn">LOAD MORE</button>
+                    </div>
+                </a>
             </div>
-        {% endif %}
-        {% else %}
-        <div class="empty-items-section">
-            <p>No data avaliable for <strong>{{selected_team_type|capfirst}}</strong>, Try changing your selected filters.</p>
+        {% endfor %}
+    </div>   
+    {% if has_next %}
+        <div class="load-more-section text-center">
+            <button id="load-more-btn">LOAD MORE</button>
         </div>
-        {% endif %}
-    </div> <!-- row -->
+    {% endif %}
+    {% else %}
+    <div class="empty-items-section">
+        <p>No data avaliable for <strong>{{selected_team_type|capfirst}}</strong>, Try changing your selected filters.</p>
+    </div>
+    {% endif %}
 </section>
 {% endblock  %}
