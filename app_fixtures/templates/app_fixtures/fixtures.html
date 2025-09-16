@@ -60,7 +60,7 @@
             <div class="container-fluid match-card w-100 d-flex flex-column p-0">
                 <div class="match-card-info d-flex justify-content-between mb-4 pt-3">
                     <div class="match-card-info-title d-flex flex-lg-column">
-                        <p class="competition-info m-0 d-none d-lg-block">{{match.competition_season.competition.name|upper}}</p>
+                        <h5 class="competition-info m-0 d-none d-lg-block">{{match.competition_season.competition.name|upper}}</h5>
                         <span class="d-block d-lg-none">{{match.competition_season.competition.name|upper}} ⎯ {{match.match_datetime|date:"D d F"|upper}}</span>
                         <div class="match-time-info d-none d-lg-flex">
                             <span>{{match.match_datetime|date:"D d F"|upper}} ⎯ {{match.stadium|upper}}</span>

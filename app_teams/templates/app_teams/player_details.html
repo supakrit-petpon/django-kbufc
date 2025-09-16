@@ -3,52 +3,129 @@
 {% load age_calculation %}
 {% block site_title %}{{player.first_name|upper}} {{player.last_name|upper}} | MEN | PLAYERS{% endblock %}
 {% block content %}
+<div>
+  <a href="{% url "players" team_type=player.team.team_type %}">
+    <div class="back d-flex align-items-center my-3 mx-1">
+      <span class="material-symbols-outlined">chevron_backward</span>
+      {{ player.team.team_type|upper }}'S TEAM
+    </div>
+  </a>
+</div>
 <section class="container-fluid d-flex flex-column flex-md-row justify-content-md-between" style="background-color: #F6f6f6;">
   <div class="p-md-3 d-md-flex flex-md-column justify-content-md-between mt-3">
     <div class="player-shirt-number item-title">
       <h1 class="m-0">{{player.shirt_number}}</h1>
     </div>
-    <div class="player-info d-flex flex-column ms-4">
-      <p class="m-0 item-title text-dark">{{player.position|upper}}</p>
-      <p class="m-0 name item-title text-dark">{{player.first_name|upper}} {{player.last_name|upper}}</p>
+    <div class="player-info d-flex flex-column">
+      <p class="m-0 item-title">{{player.position|upper}}</p>
+      <p class="m-0 name item-title">{{player.first_name|upper}} {{player.last_name|upper}}</p>
     </div>
   </div>
   <div class="wrapper">
-    <img src="{% if player.details_image1 %}{{player.details_image1.url}}{% else %}{% static "app_general/unknown_player.png" %}{% endif %}">
+     <img src="{% if player.details_image1 %} {{ player.details_image1.url }} {% endif %}" 
+                        alt="{% if player.details_image1 %} {{ player.first_name }} {% else %} " " {% endif %}">
   </div>
 </section>
-
-<div class="content-section content-section-single py-5 px-3 bg-white">
-  <div class="container-fluid row m-0 p-3">
-    <div class="filter-section d-lg-flex  col-lg-8 mb-5">
-        <div class="filter-left-section mb-3">
-          <p class="content-title  m-0">PLAYER STATISTICS</p>
+<div class="content-section content-section-single py-3 px-3 bg-white">
+  <div class="container-fluid container-xl">
+    <div class="filter-section d-lg-flex mb-3">
+      <div class="filter-right-section d-flex gap-3 justify-content-center">
+        <div class="filter-right-content">
+            <select id="player-details-season-dropdown" name="season" data-season="{{ season }}" class="bg-light w-100">        
+              {% for season in seasons %}
+                  <option value="{{ season.start_year }}" {% if season.start_year == selected_start_year %}selected{% endif %}>
+                      {{ season.name }}
+                  </option>
+              {% endfor %}
+            </select>
         </div>
-        <div class="filter-right-section d-flex gap-3 ms-md-auto justify-content-center">
-          <div class="filter-right-content w-100">
-              <select id="player-details-season-dropdown" name="season" data-season="{{ season }}" class="bg-light w-100">        
-                {% for season in seasons %}
-                    <option value="{{ season.start_year }}" {% if season.start_year == selected_start_year %}selected{% endif %}>
-                        {{ season.name }}
-                    </option>
-                {% endfor %}
-              </select>
-          </div>
-          <div class="filter-right-content w-100">
-              <select id="player-details-competition-dropdown" name="competition" data-competition="{{competition}}" class="bg-light w-100">
-                <option value="all-competitions" {% if not selected_competitions %}selected{% endif %}>
-                    All Competitions
-                </option>
-                {% for competition in competitions %}
-                <option value="{{competition.competition.slug}}" {% if competition.competition.slug == selected_competitions %}selected{% endif %}>
-                    {{competition.competition.name}}
-                </option>
-                {% endfor %}
-              </select>
-          </div>
+        <div class="filter-right-content">
+            <select id="player-details-competition-dropdown" name="competition" data-competition="{{competition}}" class="bg-light w-100">
+              <option value="all-competitions" {% if not selected_competitions %}selected{% endif %}>
+                  All Competitions
+              </option>
+              {% for competition in competitions %}
+              <option value="{{competition.competition.slug}}" {% if competition.competition.slug == selected_competitions %}selected{% endif %}>
+                  {{competition.competition.name}}
+              </option>
+              {% endfor %}
+            </select>
         </div>
+      </div>
     </div>
-    <div class="player-profile-section mb-5 col-12 col-lg-4">
+    <div class="container-fluid mb-3 p-0">
+      <h1 class="content-title m-0">KEY STATISTICS</h1>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4">
+        <div class="col p-3">
+          <div class="stat-item d-flex flex-column border-bottom border-end">
+            <p class="m-0">{{appearances.appearances}}</p>
+            <p class="m-0">Apperances</p>
+          </div>
+        </div>
+        <div class="col p-3">
+          <div class="stat-item d-flex flex-column border-bottom border-end">
+            <p class="m-0">{{appearances.minutes}}</p>
+            <p class="m-0">Minutes Played</p>
+          </div>
+        </div>
+        {% if player.position != "goalkeepers" %}
+        <div class="col p-3">
+          <div class="stat-item d-flex flex-column border-bottom border-end">
+            <p class="m-0">{{key_stats.scores}}</p>
+            <p class="m-0">Scored</p>
+          </div>
+        </div>
+        <div class="col p-3">
+          <div class="stat-item d-flex flex-column border-bottom border-end">
+            <p class="m-0">{{key_stats.assists}}</p>
+            <p class="m-0">Assisted</p>
+          </div>
+        </div>
+        {% else %}
+        <div class="col p-3">
+          <div class="stat-item d-flex flex-column border-bottom border-end">
+            <p class="m-0">{{key_stats.clean_sheets}}</p>
+            <p class="m-0">Clean Sheets</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div> 
+    <div class="container-fluid mb-5 p-0">
+      <div class="row row-cols-1 row-cols-md-2">
+        <div class="col p-3">
+          <h1 class="content-title mb-3">APPEARANCES</h1>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Match Played</p>
+            <p class="m-0 text-end">{{appearances.appearances}}</p>
+          </div>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Minutes Played</p>
+            <p class="m-0 text-end">{{appearances.minutes}}</p>
+          </div>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Starts</p>
+            <p class="m-0 text-end">{{appearances.started}}</p>
+          </div>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Subbed On / Of</p>
+            <p class="m-0 text-end">{{appearances.sub_on}}/{{appearances.sub_off}}</p>
+          </div>
+        </div>
+        <div class="col p-3">
+          <h1 class="content-title mb-3">DISCIPLINE</h1>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Yellow</p>
+            <p class="m-0 text-end">{{discripline.yellow}}</p>
+          </div>
+          <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
+            <p class="m-0 text-secondary">Red</p>
+            <p class="m-0 text-end">{{discripline.red}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="player-profile-section mb-3">
       <h1 class="content-title">PROFILE</h1>
       <div class="container-fluid d-flex justify-content-between border-bottom border-end mb-3 py-3 ps-0">
         <p class="m-0 text-secondary">First Name</p>
