@@ -5,26 +5,6 @@ from app_teams.models import Player, Staff, Team, TeamType
 
 class PlayerForm(forms.ModelForm):
  
-    class Meta:
-        model = Player
-        fields = ['first_name', 'last_name', 'nationality', 'gender', 'joined_date', 'position', 'shirt_number', 'date_of_birth',
-                  'personal_info', 'profile_image', 'details_image1', 'is_stay', 'team']
-        labels = {
-            'first_name': 'ชื่อ',
-            'last_name': 'นามสกุล',
-            'nationality': 'สัญชาติ',
-            'gender': 'เพศ',
-            'joined_date': 'วันที่เข้าร่วมทีม',
-            'position': 'ตำแหน่ง',
-            'shirt_number': 'หมายเลขเสื้อ',
-            'date_of_birth': 'วัน/เดือน/ปีเกิด',
-            'personal_info': 'ประวัติส่วนตัว',
-            'profile_image': 'รูปโปรไฟล์(แสดงในหน้าแมตช์แข่่งขัน)',
-            'details_image1': 'รูปที่ 1(แสดงในหน้าข้อมูลนักเตะ)',
-            'is_stay': 'ยังอยู่กับทีม',
-            'team': 'ทีม'
-        }
-
     def clean(self):
         cleaned_data = super().clean()
 
@@ -67,35 +47,9 @@ class PlayerForm(forms.ModelForm):
         return cleaned_data
     
 class StaffForm(forms.ModelForm):
-    class Meta:
-        model = Staff
-        fields = ['first_name', 'last_name', 'nationality', 'gender', 'position', 'date_of_birth',
-                  'personal_info', 'profile_image', 'details_image1', 'details_image2', 'is_stay', 'team']
-        labels = {
-            'first_name': 'ชื่อ',
-            'last_name': 'นามสกุล',
-            'nationality': 'สัญชาติ',
-            'gender': 'เพศ',
-            'position': 'ตำแหน่ง',
-            'date_of_birth': 'วัน/เดือน/ปีเกิด',
-            'personal_info': 'ประวัติส่วนตัว',
-            'profile_image': 'รูปโปรไฟล์(แสดงในหน้าแมตช์แข่่งขัน)',
-            'details_image1': 'รูปที่ 1(แสดงในหน้าข้อมูลสต๊าฟ)',
-            'details_image2': 'รูปที่ 2(แสดงในหน้าข้อมูลสต๊าฟ)',
-            'is_stay': 'ยังอยู่กับทีม',
-            'team': 'ทีม'
-        }
+    pass
 
 class TeamForm(forms.ModelForm):
-    class Meta:
-        model = Team
-        fields = ['name', 'logo_image', 'acronym', 'team_type']
-        labels = {
-            'name': 'ชื่อ',
-            'logo_image': 'รูปโลโก้ทีม',
-            'acronym': 'ชื่อย่อของทีม',
-            'team_type': 'ประเภททีม'
-        }
     def clean(self):
         cleaned_data = super().clean()
 
@@ -125,10 +79,6 @@ class TeamForm(forms.ModelForm):
         return cleaned_data
     
 class TeamTypeForm(forms.ModelForm):
-    class Meta:
-        model = TeamType
-        fields = ['name']
-        labels = {'name': 'ชื่อประเภททีม'}
 
     def clean_name(self):
         # ใช้เมธอด clean_name() เพื่อตรวจสอบฟิลด์ 'name' โดยเฉพาะ

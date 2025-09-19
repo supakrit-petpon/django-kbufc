@@ -78,6 +78,7 @@
     --secondary-text: #0c0c0cb3;
     --third-text: #6e6e6e;
     --bg-color: #f8f8f8;
+    --bg-second-color: #f6f6f6;
     --dropdown-bg: #ececec;
     --secondary-bg-color: #1a1a1a;
     --border: #a3a3a3;
@@ -92,6 +93,8 @@ html{
 
 body{
     color: var(--primary-text);
+    /* background-color: var(--bg-second-color); */
+    background-color: white;
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 400;
 }
@@ -104,7 +107,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-    font-size: 64px;
+    font-size: 30px;
 }
 
 h2 {
@@ -129,8 +132,6 @@ h6 {
 
 p {
     font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 16px;
 }
 a{
     color: var(--primary-text);
@@ -144,7 +145,7 @@ a:hover{
     color: white;
 }
 .content-section{
-    background-color: var(--bg-color);
+    /* background-color: var(--bg-color); */
     padding: 64px 16px;
 }
 .content-section-single {
@@ -237,22 +238,85 @@ hr.solid {
     color: var(--secondary-text);
 }
 .back:hover{
-    color: var(--dropdown-bg);
+    color: var(--border);
+}
+.carousel, .carousel-inner, .carousel-item{
+    height: 90vh;
+    width: 100%;
+}
+.carousel-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.swiper{
+    cursor: grab;
+}
+
+.fixtures-card{
+    border: .5px solid var(--border);
+    min-height: 390px;
+}
+.fixtures-card .match-card-info-title h5{
+    font-size: .875rem;
+}
+.fixtures-card .match-card-info-title span {
+    font-size: .75rem;
+}
+.fixtures-card .team-logo{
+    height: 48px;
+    width: 48px;
+}
+.fixtures-card .home-team p, .fixtures-card .away-team p{
+    font-size: 1.125rem;
+}
+.score-container{
+    min-width:  70px;
+    min-height: 120px;
+    background-color: var(--dropdown-bg);
+    font-size: 1.125rem;
+}
+.score-container p, .time-container p{
+    font-size: 1.125rem;
+    font-family: 'Montserrat', Helvetica, sans-serif;
+}
+.score{
+    width: 100%;
+    height: 60px;
+}
+
+.time-container {
+    min-width: 120px;
+    min-height: 70px;
+    background-color: var(--dropdown-bg);
 }
 /* Site header */
 .primary-header{
     background-color: var(--secondary-bg-color);
-    height: 50px;
 }
-.primary-header-items img {
-    display: inline-block;
-    height: 32px;
-    margin-right: 8px;
+.primary-header ul li .wrapper{
+    max-height: 50px;
+    max-width: 100px;
+    /* margin: 16px 0px; */
 }
+
 .primary-header.hide {
     transform: translateY(-100%);
 }
+/* site pre-footer */
+.site-pre-footer{
+    background-color: var(--secondary-bg-color);
+    border-bottom: .5px solid var(--border);
+    border-top: .5px solid var(--border);
+}
+.site-pre-footer .col{
+    height: 135.5px;
+    padding: 40px;
+}
+.site-pre-footer .col img{
+    max-width: 100px;
 
+}
 /* nav-bar */
 .nav{
     background-color: var(--primary-color);
@@ -512,9 +576,6 @@ ul.nav-offcanvas-list{
     border-radius: 0px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
-    /* max-width: 480px;
-    max-height: 412px; */
-
 }
 .card:hover{
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
@@ -525,16 +586,6 @@ ul.nav-offcanvas-list{
     object-fit: cover;
     object-position: center;
 }
-/* .card-img-top {
-    width: 100%;
-    max-height: 200px;
-} */
-
-/* .card-img-top img {
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
-} */
 .card-items-title h5{
     font-weight: 600;
     font-size: 18px;
@@ -551,20 +602,28 @@ ul.nav-offcanvas-list{
     background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 22%, rgba(201, 201, 201, 1) 82%);
     height: 246px;
     width: 100%;
+    overflow: hidden;
 }
 .card-player-img-wrapper img{
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 1s;
 }
-.card-img-top{
+/* .card-img-top{
     max-width: 732px;
     max-height: 411px;
     object-fit: cover;
     object-position: center;
     transition: transform 1s;
+} */
+.news-img, .news-sm-img img{
+    transition: transform 1s;
+ }
+.news-sm-img{
+    overflow: hidden;
 }
-.card:hover .card-img-top{
+.card:hover .news-img, .card:hover .card-player-img-wrapper img, .card-sm:hover .news-sm-img img{
     transform: scale(1.05);
 }
 .news-grid-title a p{
@@ -608,6 +667,9 @@ ul.nav-offcanvas-list{
     padding: 0px 0px 16px 32px;
 }
 /* filter-section */
+.filter-section {
+    border-bottom: .5px solid var(--border);
+}
 .filter-left-item{
     position: relative;
     color: var(--third-text);
@@ -661,7 +723,7 @@ ul.nav-offcanvas-list{
     /* สำหรับ Firefox */
 
     /* เพิ่มไอคอนใหม่ที่คุณต้องการ */
-    background-image: url('./arrow_down.png');
+    background-image: url('./icons/arrow_down.png');
     background-size: 1rem;
     /* ปรับขนาดตามต้องการ */
     background-repeat: no-repeat;
@@ -701,7 +763,8 @@ ul.nav-offcanvas-list{
     font-weight: 500;
 }
 .match-card-time p {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+    font-family: 'Montserrat', Helvetica, sans-serif;
 }
 .competition-logo{
     width: 60px;
@@ -773,14 +836,21 @@ ul.nav-offcanvas-list{
     transform-origin: center;
     color: var(--primary-color);
 }
+.home-score, .away-score{
+    height: auto;
+    width: 12px;
+}
 .home-score p:nth-child(1),
 .away-score p:nth-child(1) {
     font-size: 1.25rem;
+    font-family: 'Montserrat', Helvetica, sans-serif;
+    
 }
 
 .home-score p:nth-child(2),
 .away-score p:nth-child(2) {
     font-size: 1.1rem;
+    font-family: 'Montserrat', Helvetica, sans-serif;
 }
 
 /* match details */
@@ -810,6 +880,9 @@ ul.nav-offcanvas-list{
 .match-score-container p{
     font-size: 50px;
 }
+.match-score-info-section{
+    column-gap: 3.5rem;
+}
 .match-score-player{
     width: 200px;
 }
@@ -817,7 +890,10 @@ ul.nav-offcanvas-list{
     background-color: var(--secondary-bg-color);
     border-bottom: 1px solid var(--third-text);
 }
-.lineups-sub-title::before{
+.lineup-content-section .item-title{
+    font-size: 24px;
+}
+.lineups-sub-title::before, .substitutions-sub-title::before{
     content: '';
     height: 75%;
     width: 8px;
@@ -872,6 +948,7 @@ ul.nav-offcanvas-list{
 }
 .player_in, .player_out{
     font-size: 14px;
+    color: var(--third-text);
 }
 
 .yellow-card {
@@ -911,6 +988,13 @@ ul.nav-offcanvas-list{
 }
 
 /* teams */
+.position-title h2{
+    font-family: 'Montserrat',
+            Helvetica,
+            sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
 .player-shirt-number{
     font-family: 'Montserrat',
             Helvetica,
@@ -957,6 +1041,21 @@ ul.nav-offcanvas-list{
             Helvetica,
             sans-serif;
 }
+.staff-section{
+/* background-color: var(--dropdown-bg); */
+    background-color: var(--bg-color);
+}
+.staff-item{font-family: 'Montserrat',
+        Helvetica,
+        sans-serif;}
+.staff-item p:nth-child(1){ font-size: 1rem; color: var(--primary-text);}
+.staff-item p:nth-child(2) {font-size: .75rem; color: var(--secondary-text);}
+
+.staff-list .col a:hover .staff-item p:nth-child(1),
+.staff-list .col a:hover .material-symbols-outlined{
+    color: var(--primary-color);
+}
+
 
 /* player details */
 .banner-player{
@@ -1023,8 +1122,163 @@ ul.nav-offcanvas-list{
     object-fit: cover;
     object-position: center;
 }
+/* about */
+.about-content{
+    color: white;
+}
+.about-content article{
+    background-color: var(--secondary-bg-color);
+    width: 50%;
+    text-align: justify;
+}
+.about-content h1 {
+    font-size: 2.75rem;
+        font-family: 'Montserrat',
+                Helvetica,
+                sans-serif;
+}
+.about-content h2 {
+    font-size: 2.5rem;
+        font-family: 'Montserrat',
+                Helvetica,
+                sans-serif;
+}
+.about-content .wrapper{
+    height: 85vh;
+    width: 50%;
+}
 
+
+
+@media screen and (max-width: 333px) {
+
+    /* fixtures and results */
+    .filter-right-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-right-content {
+        width: 100% !important;
+    }
+
+    .home-team {
+        flex-direction: column-reverse;
+    }
+
+    .away-team {
+        flex-direction: column;
+    }
+}
+/* mobile */
+@media screen and (max-width: 768px) {
+    .card-sm {
+        width: 100%;
+        border-bottom: .5px solid var(--border);
+        padding-bottom: 10px;
+    }
+    .news-sm-img {
+            min-height: 92px;
+            max-height: 92px;
+            min-width: 165px;
+            max-width: 165px;
+        }
+    .news-sm-content p {
+        font-size: .875rem;
+    }
+
+    .news-sm-content h5 {
+        font-family: 'Bebas Neue';
+        font-size: 1.25rem;
+    }
+    .news-item-title{
+        font-size: 2rem !important;
+    }
+    .empty-items-section p {
+        font-size: .875rem !important;
+    }
+    .more-news {
+        font-size: .875rem;
+    }
+
+    .filter-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* fixtures and results */
+    .filter-right-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-right-content {
+        width: 45% !important;
+        flex-grow: 1;
+    }
+
+    .filter-right-content:nth-child(3) {
+        width: 100% !important;
+    }
+
+    /* match details */
+    .match-content p {
+        font-size: .875rem;
+        text-align: center;
+    }
+
+    .match-content h6 {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .match-team-logo {
+        height: 72px;
+        width: 72px;
+    }
+    .lineup-content-section .item-title {
+        font-size: 1.25rem;
+    }
+    .match-score-container p {
+        font-size: 2rem;
+    }
+    .player-score span{
+        padding-top: 2.5px;
+        font-size: 1rem;
+    }
+    .player-score p{
+        font-size: .875rem;
+    }
+    .match-pen-score p {
+        font-size: .75rem;
+    }
+    .position-title h2 {
+        font-family: 'Montserrat',
+            Helvetica,
+            sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+    .player-lineups .player, .player-substitution .player{
+        font-size: .875rem;
+    }
+    .player-lineups .player_in, .player-substitution .player_out {
+        font-size: .75rem;
+    }
+}
+
+/* upper mobile */
+@media screen and (min-width: 768px){
+    .card .news-img{
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 1s;
+    }
+}
+
+/* lg */
 @media screen and (max-width: 991px) {
+
     /* fixtures and results */
     .month-title h5 {
         font-size: 1rem;
@@ -1074,6 +1328,18 @@ ul.nav-offcanvas-list{
         font-size: .875rem;
     }
 
+    .filter-section {
+        border-bottom: none;
+    }
+
+    .filter-left-section {
+        border-bottom: .5px solid var(--border);
+        padding-bottom: 9px;
+    }
+    .filter-right-section#player-details {
+        border-bottom: .5px solid var(--border);
+    }
+
     .filter-right-content,
     .filter-right-content select {
         width: 100%;
@@ -1087,6 +1353,7 @@ ul.nav-offcanvas-list{
     .match-review span {
         font-size: 1rem;
     }
+
     .match-status-container {
         width: 25% !important;
     }
@@ -1094,130 +1361,37 @@ ul.nav-offcanvas-list{
     .match-status-container p {
         font-size: 2.25rem;
     }
-    .player-profile-section .container-fluid p{
-        font-size: .875rem;
-    }
-    .content-title{
-        font-size: 1rem;
-    }
-}
 
-@media screen and (max-width: 768px) {
-    .card-sm {
-        width: 100%;
-        border-bottom: .5px solid var(--border);
-        padding-bottom: 10px;
-    }
-    .news-sm-img {
-            min-height: 92px;
-            max-height: 92px;
-            min-width: 165px;
-            max-width: 165px;
-        }
-    .news-sm-content p {
+    .player-profile-section .container-fluid p {
         font-size: .875rem;
-    }
-
-    .news-sm-content h5 {
-        font-family: 'Bebas Neue';
-        font-size: 1.25rem;
-    }
-    .news-item-title{
-        font-size: 2rem !important;
-    }
-    .empty-items-section p {
-        font-size: .875rem !important;
     }
 
     .content-title {
         font-size: 1rem;
     }
-
-    .more-news {
-        font-size: .875rem;
-    }
-
-    .filter-section {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* fixtures and results */
-    .filter-right-section {
-        flex-wrap: wrap;
-    }
-
-    .filter-right-content {
-        width: 45% !important;
-        flex-grow: 1;
-    }
-
-    .filter-right-content:nth-child(3) {
-        width: 100% !important;
-    }
-
-    /* match details */
-    .match-content p {
+    .back{
         font-size: .75rem;
-        text-align: center;
     }
-
-    .match-content h6 {
-        font-size: .875rem;
-        text-align: center;
+    .about-content article{
+        width: 100%;
     }
-
-    .match-team-logo {
-        height: 60px;
-        width: 60px;
+    .about-content .wrapper{
+        width: 100%;
+        height: 400px;
     }
-
-    .match-score-container p {
+    .about-content article h1{
+        font-size: 1.375rem;
+        
+    }
+    .about-content article h2 {
         font-size: 1.25rem;
     }
-
-    .player-score span:nth-child(2) {
+    .about-content article p{
         font-size: .875rem;
     }
-
-    .player-score span:nth-child(1) {
-        padding-top: 2.5px;
-        font-size: 1rem;
-    }
-
-    .match-pen-score p {
-        font-size: .75rem;
-    }
 }
 
-@media screen and (max-width: 333px) {
-    /* fixtures and results */
-    .filter-right-section {
-        flex-wrap: wrap;
-    }
-
-    .filter-right-content {
-        width: 100% !important;
-    }
-
-    .home-team {
-        flex-direction: column-reverse;
-    }
-
-    .away-team {
-        flex-direction: column;
-    }
-}
-
-@media screen and (min-width: 768px){
-    .card .news-img{
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        object-position: center;
-    }
-}
-
+/* xl */
 @media screen and (max-width: 1199px) {
     .nav{
         height: 60px;

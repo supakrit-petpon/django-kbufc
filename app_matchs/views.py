@@ -20,8 +20,8 @@ class MatchViews(DetailView):
             our_score_list = [row for row in match_scores if (row.player_score_id is not None and row.is_own_goal == False) or (row.opponent_player_name is not None and row.is_own_goal == True)]
             opponents_score_list = [row for row in match_scores if (row.opponent_player_name is not None and row.is_own_goal == False) or (row.player_score_id is not None and row.is_own_goal == True)]
 
-            context['our_score'] = len(our_score_list)
-            context['opponents_score'] = len(opponents_score_list)
+            # context['our_score'] = len(our_score_list)
+            # context['opponents_score'] = len(opponents_score_list)
 
             context['our_score_list'] = our_score_list
             context['opponents_score_list'] = opponents_score_list
@@ -48,12 +48,8 @@ class MatchViews(DetailView):
             context['starting'] = match_lineups
             context['substitutes'] = match_substitutes
 
-            #match subsitution
             context['player_substitution'] = MatchSubstitution.objects.filter(match_id=match_id)
 
-            #match discipline
-            # context['player_discipline'] = MatchDiscipline.objects.filter(match_id=match_id)
-            
             player_cards = {}
             players = match_lineups.union(match_substitutes)
             for p in players:

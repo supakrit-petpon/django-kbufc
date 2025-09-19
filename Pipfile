@@ -8,6 +8,8 @@ django = "*"
 mysql-connector-python = "*"
 python-dotenv = "*"
 pillow = "*"
+django-smart-selects = "*"
+django-daisy = "*"
 
 [dev-packages]
 bpython = "*"

@@ -3,42 +3,161 @@
 {% load short_time %}
 {% block site_title %}HOME{% endblock %}
 {% block content %}
-<section class="home-landing-section text-center">
-    <h1 class="item-title">WE'RE READY FOR NEXT SEASON</h1>
-    <h3 class="item-title">SEE YOU SOON ON 2025/2026</h3>
-</section>
-<section class="container-fluid container-xl content-section-single py-4 px-3 ">
-    <div class="news-grid-title d-flex justify-content-between align-items-end-0 mb-3">
-        <h3 class="content-title m-0">ALL NEWS</h3>
-        <a href="{% url "news" %}" class="text-decoration-none position-relative">
-            <p class="more-news position-relative  m-0">MORE NEWS</p>
-        </a>
+<div id="carousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
     </div>
-    {% if news_list %}
-    <div class="row g-4">
-        {% for news in news_list %}
-            <div class="col-12 col-md-4">
-                <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
-                    <div class="card h-100 border-0 overflow-hidden">
-                        <img class="news-img" src="{{ news.image.url }}" alt="{{news.title}}">
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title card-items-title">{{news.title}}</h5>
-                            <p class="card-items-sub_title">{{news.sub_title}}</p>
-                            <p class="mt-auto mb-0 text-muted">
-                                <span class="card-stat-text">{{ news.created_at|short_timesince }}</span>
-                                <span class="card-stat-text">|</span>
-                                <span class="card-stat-text">news</span>
-                            </p>
+    <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="10000">
+            <img src="{% static "app_general/images/banner5.jpg" %}" class="d-block" alt="...">
+        </div>
+        <div class="carousel-item" data-bs-interval="10000">
+            <img src="{% static "app_general/images/banner6.jpg" %}" class="d-block" alt="...">
+        </div>
+        <div class="carousel-item" data-bs-interval="10000">
+            <img src="{% static "app_general/images/banner7.jpg" %}" class="d-block " alt="...">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+<main>
+    <section class="container-fluid content-section-single py-5 px-3 px-lg-5 bg-light">
+        <div class="news-grid-title d-flex justify-content-between align-items-end-0 mb-3">
+            <h3 class="content-title">ALL NEWS</h3>
+            <a href="{% url "news" %}" class="text-decoration-none position-relative">
+                <p class="more-news position-relative">MORE NEWS</p>
+            </a>
+        </div>
+        <div class="row g-4 mb-5">
+            {% for news in news_list %}
+                <div class="col-12 col-md-4">
+                    <a href="{% url "news_detail" news.id %}" class="text-decoration-none">
+                        <div class="card h-100 border-0 overflow-hidden">
+                            <img class="img-fluid news-img" src="{{ news.image.url }}" alt="{{news.title}}">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title card-items-title">{{news.title}}</h5>
+                                <p class="card-items-sub_title">{{news.sub_title}}</p>
+                                <p class="mt-auto mb-0 text-muted">
+                                    <span class="card-stat-text">{{ news.created_at|short_timesince }}</span>
+                                    <span class="card-stat-text">|</span>
+                                    <span class="card-stat-text">news</span>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {%empty%}
+            <div class="empty-items-section">
+                <p>No data avaliable for News</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="container-fluid content-section-single py-5 px-3 px-lg-5 bg-white">
+        <div class="container-fluid container-xl d-flex flex-column mb-5 overflow-visible">
+            <div class="d-flex justify-content-between align-content-center">
+                <h3 class="content-title my-3 mx-1 p-0">FIXTURES</h3>
+                <div>
+                    <a href="{% url "fixtures" team_type='men' start_year=LATEST_YEAR %}">
+                        <div class="back d-flex align-items-center my-3 mx-1">
+                        ALL FIXTURES
+                        <span class="material-symbols-outlined">chevron_forward</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="swiper m-0">
+                <div class="swiper-wrapper">
+                    {% for match in matches %}
+                    <div class="swiper-slide">
+                        <div class="pt-3 px-2">
+                            <div class="fixtures-card p-4 d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-5">
+                                    <div class="match-card-info-title d-flex flex-column">
+                                        <h5 class="competition-info m-0">{{match.competition_season.competition.name|upper}}</h5>
+                                        <span>{{match.match_datetime|date:"D d F"|upper}} 
+                                        {% if match.match_status == 'ft' or match.match_status == 'ft-ex' %}
+                                        ⎯ {{match.match_datetime|date:"H:i"}}
+                                        {% else %}
+                                        
+                                        {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="competition-logo">
+                                        <img src="{{match.competition_season.competition.logo_image.url}}" alt="{{match.competition_season.competition.name}}">
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="d-flex flex-column w-100 me-3">
+                                        <div class="d-flex gap-3 border-bottom py-3 flex-wrap">
+                                            <div class="team-logo">
+                                                {% if match.home_team.team.logo_image %}
+                                                    <img src="{{match.home_team.team.logo_image.url}}" alt="{{match.home_team.name}}-logo">
+                                                {% else %}
+                                                    <img src="{% static "app_general/unknown_team_logo.png" %}" alt="{{match.home_team.name}}-logo">
+                                                {% endif %}
+                                            </div>
+                                            <div class="home-team d-flex justify-content-center align-items-center">
+                                                <p class="m-0">{{match.home_team.team.acronym|upper}}</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-3 py-3 flex-wrap">
+                                            <div class="team-logo">
+                                                {% if match.away_team.team.logo_image %}
+                                                    <img src="{{match.away_team.team.logo_image.url}}" alt="{{match.away_team.name}}-logo">
+                                                {% else %}
+                                                    <img src="{% static "app_general/unknown_team_logo.png" %}" alt="{{match.away_team.name}}-logo">
+                                                {% endif %}
+                                            </div>
+                                            <div class="away-team d-flex justify-content-center align-items-center">
+                                                <p class="m-0">{{match.away_team.team.acronym|upper}}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% if match.match_status == 'ft' or match.match_status == 'ft-ex' %}
+                                        <div class="score-container d-flex flex-column">
+                                        <div class="score text-center d-flex justify-content-center align-items-center">
+                                            <p class="m-0">{{match.home_score}}</p>
+                                        </div>
+                                        <div class="score text-center d-flex justify-content-center align-items-center">
+                                            <p class="m-0">{{match.away_score}}</p>
+                                        </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="time-container d-flex justify-content-center align-items-center gap-3">
+                                        <p class="m-0">{{match.match_datetime|date:"H"}}</p>
+                                        :
+                                        <p class="m-0">{{match.match_datetime|date:"i"}}</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if match.match_status == 'ft' or match.match_status == 'ft-ex' %}
+                                    <div class="d-flex justify-content-end">
+                                        <a href="{% url "match" match.id %}">
+                                            <div class="back d-flex align-items-center my-3 mx-1">
+                                            MATCH REVIEW
+                                            <span class="material-symbols-outlined">chevron_forward</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
-                </a>
+                    {% endfor %}
+                </div>
             </div>
-        {% endfor %}
-    </div>
-    {% else %}
-    <div class="empty-items-section">
-        <p>No data avaliable for News</p>
-    </div>
-    {% endif %}
-</section>
+        </div>
+    </section>
+</main>
+
 {% endblock  %}

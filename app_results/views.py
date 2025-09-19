@@ -31,24 +31,13 @@ class ResultsViews(TemplateView):
                                            competition_season__competition__team_type__name=team_type,
                                            match_status='ft')
             if matchs:
-                match_list = []
-                for match in matchs:
-                    match_scores = MatchScore.objects.filter(match=match).values_list('player_score_id', 'opponent_player_name', 'is_own_goal', named=True)
-                    match_score = {
-                        "our_score": len([row.player_score_id for row in match_scores if (row.player_score_id is not None and row.is_own_goal == False) or (row.opponent_player_name is not None and row.is_own_goal == True)]),
-                        "opponent_score": len([row.opponent_player_name for row in match_scores if (row.opponent_player_name is not None and row.is_own_goal == False) or (row.player_score_id is not None and row.is_own_goal == True)])
-                    }
-                    matchs = {
-                        'match': match,
-                        'match_score': match_score
-                    }
-                    match_list.append(matchs)
-
                 matches_by_month = defaultdict(list)
-                for match in match_list:
-                    match_month = match['match'].match_datetime.strftime("%B %Y")
+                for match in matchs:
+                    match_month = match.match_datetime.strftime("%B %Y")
                     matches_by_month[match_month].append(match)
+                
                 context['matchs_items'] = list(matches_by_month.items())
+                print(context['matchs_items'])
                 
         if seasons:
             context['seasons'] = seasons

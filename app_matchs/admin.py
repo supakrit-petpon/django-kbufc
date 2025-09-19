@@ -1,6 +1,6 @@
 from django.contrib import admin
 from app_competitions.models import CompetitionSeason
-from app_matchs.forms import MatchDisciplineForm, MatchDisciplineFormset, MatchForm, MatchLineUpForm, MatchLineupInlineFormset, MatchScoreForm, MatchScoreFormset, MatchSubsitutionForm, MatchSubsitutionFormset
+from app_matchs.forms import MatchDisciplineFormset, MatchForm, MatchLineupInlineFormset, MatchScoreFormset, MatchSubsitutionFormset
 from app_teams.models import Player
 from .models import Match, MatchDiscipline, MatchLineup, MatchScore, MatchSubstitution
 
@@ -31,10 +31,9 @@ class BaseMatchInline(admin.TabularInline):
 
 class MatchLineupInline(BaseMatchInline):
     model = MatchLineup
-    extra = 18
-    max_num = 18  # 11+7 สำรอง
+    extra = 23
+    max_num = 23  # 11+12 สำรอง
     formset = MatchLineupInlineFormset
-    form = MatchLineUpForm
     verbose_name = "รายชื่อนักเตะ"
     ordering = ['-is_starting' ,'player__shirt_number']
 
@@ -53,7 +52,6 @@ class MatchDisciplineInline(BaseMatchInline):
     extra = 0
     ordering = ['minutes']
     verbose_name = "การคาดโทษนักเตะ"
-    form = MatchDisciplineForm
     formset = MatchDisciplineFormset
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
@@ -87,7 +85,6 @@ class MatchScoreInline(BaseMatchInline):
     extra = 0
     ordering = ['minutes']
     verbose_name = "การทำประตู"
-    form = MatchScoreForm
     formset = MatchScoreFormset
 
     #ตัวเลือกนักเตะ เฉพาะที่อยู่ใน match_lineup และยังไม่ถูกเปลี่ยนตัวออก
@@ -125,7 +122,6 @@ class MatchSubstitutionInline(BaseMatchInline):
     ordering = ['minutes']
     verbose_name = "การเปลี่ยนตัวผู้เล่น"
     formset = MatchSubsitutionFormset
-    form = MatchSubsitutionForm
 
     #ตัวเลือกนักเตะ เฉพาะที่อยู่ใน match_lineup และยังไม่ถูกเปลี่ยนตัวออก
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
@@ -163,9 +159,10 @@ class MatchSubstitutionInline(BaseMatchInline):
 @admin.register(Match)
 class MatchAdmin(admin.ModelAdmin):
     form = MatchForm
-    list_display = ('get_home_team', 'get_away_team', 'get_match_datetime', 'get_competition_season', 'match_status')
+    list_display = ('get_home_team','home_score', 'get_away_team', 'away_score', 'get_match_datetime', 'get_competition_season', 'match_status')
     list_filter = ('match_status', 'competition_season__season__name', 'competition_season__competition__name', 'competition_season__competition__team_type')
     search_fields = ('home_team__team__name', 'away_team__team__name', 'competition_season')
+    readonly_fields = ('home_score', 'away_score',)
     inlines = [MatchLineupInline, MatchDisciplineInline, MatchScoreInline, MatchSubstitutionInline]
     ordering = ['match_datetime']
 

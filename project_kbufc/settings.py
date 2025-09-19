@@ -29,13 +29,15 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 DEBUG = os.getenv('DEBUG') == 'True'
 production_host = os.getenv('PRODUCTION_HOST')
 
-ALLOWED_HOSTS = [production_host] if production_host is not None else ["127.0.0.1", "localhost", "172.20.10.4"]
+ALLOWED_HOSTS = [production_host] if production_host is not None else ["127.0.0.1", "localhost"]
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'django_daisy',
     'django.contrib.admin',
+    'django.contrib.humanize',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -76,7 +78,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
 
                 'app_general.context_processors.latest_season_context', #เก็บตัวแปร LASTEST_SEASON
-                'app_general.context_processors.team_type_context', #เก็บตัวแปร LASTEST_SEASON
+                'app_general.context_processors.team_type_context', #เก็บตัวแปร TEAM_TYPE
+                'app_general.context_processors.sponsor_context', #เก็บตัวแปร SPONSORS
             ],
         },
     },

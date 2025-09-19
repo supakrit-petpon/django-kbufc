@@ -1,17 +1,22 @@
 {% load static %}
-<header id="primary-header"class="primary-header d-flex justify-content-center">
-  <span class="primary-header-items p-2 m-0">
-    <img src="{% static "app_general/SUWANDEE.png" %}" class="p-1">
-  </span>
-  <span class="primary-header-items p-2 m-0">
-    <img src="{% static "app_general/grandsport-logo-white.png" %}">
-  </span>
+{% if SPONSORS %}
+<header class="primary-header d-flex justify-content-center justify-content-sm-end align-items-center">
+  <ul class="list-unstyled p-0 m-0 pe-sm-3">
+    {% for sporsor in SPONSORS %}
+      <li class="d-inline-block me-sm-3">
+        <div class="wrapper">
+          <img src="{{sporsor.image.url}}" class="w-100 object-fit-contain">
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
 </header>
+{% endif %}
 <nav class="nav">
   <ul class="nav-list d-flex justify-content-between justify-content-xl-start align-items-xl-center">
       <li class="nav-item-logo">
         <a href="{% url "home" %}">
-            <img src="{% static "app_general/kbu-logo.png" %}">
+            <img src="{% static "app_general/icons/kbu-logo.png" %}">
         </a>
       </li>
       {% comment %} xl header nav {% endcomment %}
@@ -31,7 +36,7 @@
         </a>
       </li>
       <li class="nav-item d-none d-xl-flex {% if 'about' in request.path %}active{% endif %}">
-        <a class="d-flex align-items-center py-3 px-2 m-0">
+        <a class="d-flex align-items-center py-3 px-2 m-0" href="{% url "about" %}">
           ABOUT
         </a>
       </li>
@@ -64,13 +69,13 @@
       </div>
       <div class="nav-panel-social-section">
             <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-            <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+            <img src="{% static "app_general/icons/facebook-black.png" %}" alt="kbufc-facebook-page">
             </a>
             <a href="https://www.instagram.com/kbufc_official/">
-              <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+              <img src="{% static "app_general/icons/instagram-black.png" %}" alt="kbufc-instagram">
             </a>
             <a href="https://www.tiktok.com/@kbufc">
-              <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+              <img src="{% static "app_general/icons/tik-tok-black.png" %}" alt="kbufc-tiktok">
             </a>
       </div>
   </div>
@@ -92,13 +97,13 @@
       </div>
       <div class="nav-panel-social-section">
               <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-              <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+              <img src="{% static "app_general/icons/facebook-black.png" %}" alt="kbufc-facebook-page">
               </a>
               <a href="https://www.instagram.com/kbufc_official/">
-                <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+                <img src="{% static "app_general/icons/instagram-black.png" %}" alt="kbufc-instagram">
               </a>
               <a href="https://www.tiktok.com/@kbufc">
-                <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+                <img src="{% static "app_general/icons/tik-tok-black.png" %}" alt="kbufc-tiktok">
               </a>
       </div>
   </div>
@@ -108,11 +113,8 @@
                 {% for team_type in TEAM_TYPES %}
                   <div class="nav-panel-content">
                       <strong class="nav-panel-title">{{team_type|upper}}</strong>
-                      <a href="{% url "players" team_type=team_type %}">
-                        <span class="nav-panel-item">Players</span>
-                      </a>
-                      <a href="#">
-                        <span class="nav-panel-item">Staffs</span>
+                      <a href="{% url "teams" team_type=team_type %}">
+                        <span class="nav-panel-item">Players & Staffs</span>
                       </a>
                   </div>
                 {% endfor %}
@@ -120,22 +122,23 @@
       </div>
       <div class="nav-panel-social-section">
               <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-              <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+              <img src="{% static "app_general/icons/facebook-black.png" %}" alt="kbufc-facebook-page">
               </a>
               <a href="https://www.instagram.com/kbufc_official/">
-                <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+                <img src="{% static "app_general/icons/instagram-black.png" %}" alt="kbufc-instagram">
               </a>
               <a href="https://www.tiktok.com/@kbufc">
-                <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+                <img src="{% static "app_general/icons/tik-tok-black.png" %}" alt="kbufc-tiktok">
               </a>
       </div>
   </div>
 
   {% comment %} sidebar panel {% endcomment %}
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
     <div class="offcanvas-header">
       <a href="{% url "home" %}">
-          <img src="{% static "app_general/kbu-logo.png" %}" class="side-nav-logo">
+          <img src="{% static "app_general/icons/kbu-logo.png" %}" class="side-nav-logo">
       </a>
       <button type="button" class="btn-close side-nav-btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -197,11 +200,8 @@
               {% for team_type in TEAM_TYPES %}
                   <div class="nav-panel-content mb-3">
                       <strong class="nav-panel-title">{{team_type|upper}}</strong>
-                      <a href="{% url "players" team_type=team_type %}">
-                        <span class="nav-panel-item">Players</span>
-                      </a>
-                      <a href="#">
-                        <span class="nav-panel-item">Staffs</span>
+                      <a href="{% url "teams" team_type=team_type %}">
+                        <span class="nav-panel-item">Players & Staffs</span>
                       </a>
                   </div>
                 {% empty %}
@@ -211,18 +211,18 @@
           </div>
         </li>
         <li class="px-1 py-3 d-flex justify-content-between">
-          <a href="{% url "home" %}">About</a>
+          <a href="{% url "about" %}">About</a>
         </li>
       </ul>
       <div class="nav-panel-social-section">
         <a href="https://web.facebook.com/KASEMBUNDITUNIVERSITYFC">
-        <img src="{% static "app_general/facebook-black.png" %}" alt="kbufc-facebook-page">
+        <img src="{% static "app_general/icons/facebook-black.png" %}" alt="kbufc-facebook-page">
         </a>
         <a href="https://www.instagram.com/kbufc_official/">
-          <img src="{% static "app_general/instagram-black.png" %}" alt="kbufc-instagram">
+          <img src="{% static "app_general/icons/instagram-black.png" %}" alt="kbufc-instagram">
         </a>
         <a href="https://www.tiktok.com/@kbufc">
-          <img src="{% static "app_general/tik-tok-black.png" %}" alt="kbufc-tiktok">
+          <img src="{% static "app_general/icons/tik-tok-black.png" %}" alt="kbufc-tiktok">
         </a>
       </div>
     </div>

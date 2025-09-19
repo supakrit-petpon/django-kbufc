@@ -13,57 +13,90 @@ def appearances_count(player, start_year, competition_slug):
         started = MatchLineup.objects.filter(player=player,
                                               is_starting=True,
                                                 match__competition_season__season__start_year=start_year,
-                                                match__competition_season__competition__slug=competition_slug).values_list('id')
+                                                match__competition_season__competition__slug=competition_slug).filter(Q(match__match_status='ft')|Q(match__match_status='ft-ex'))\
+                                            .values_list('id')
+        
         subbeb = MatchSubstitution.objects.filter(player_in=player,
                                                   match__competition_season__season__start_year=start_year,
-                                                  match__competition_season__competition__slug=competition_slug).values_list('id')
+                                                  match__competition_season__competition__slug=competition_slug).filter(Q(match__match_status='ft')|Q(match__match_status='ft-ex'))\
+                                            .values_list('id')
+        
         appearances = len(list(started.union(subbeb)))
     else:
-        started = MatchLineup.objects.filter(player=player, is_starting=True, match__competition_season__season__start_year=start_year).values_list('id')
-        subbeb = MatchSubstitution.objects.filter(player_in=player, match__competition_season__season__start_year=start_year).values_list('id')
+        started = MatchLineup.objects.filter(player=player, is_starting=True, match__competition_season__season__start_year=start_year)\
+                                        .filter(Q(match__match_status='ft')|Q(match__match_status='ft-ex'))\
+                                            .values_list('id')
+        
+        subbeb = MatchSubstitution.objects.filter(player_in=player, match__competition_season__season__start_year=start_year)\
+                                        .filter(Q(match__match_status='ft')|Q(match__match_status='ft-ex'))\
+                                            .values_list('id')
+        
         appearances = len(list(started.union(subbeb)))
+        
 
     return appearances
 
+
 def minutes_count(player, start_year, competition_slug):
+    
+    total_minutes = 0
 
-    total_minites = 0
+    # 1. Start by filtering the matches efficiently.
+    base_filter = Q(competition_season__season__start_year=start_year)
     if competition_slug and competition_slug != "all-competitions":
-        starting_matches = MatchLineup.objects.filter(player=player,
-                                                    is_starting=True,
-                                                        match__competition_season__season__start_year=start_year,
-                                                        match__competition_season__competition__slug=competition_slug
-                                                        )
-    else :
-        starting_matches = MatchLineup.objects.filter(player=player, is_starting=True, match__competition_season__season__start_year=start_year)
-    for match in starting_matches:
-        match = match.match
-        subbed = MatchSubstitution.objects.filter(match=match, player_out=player).first()
-        if subbed:
-            minutes_played = subbed.minutes
-            total_minites += minutes_played
-        else:
-            discipline = MatchDiscipline.objects.filter(match=match, player=player)
-            red = discipline.filter(discipline_type='red')
-            yellow = discipline.filter(discipline_type='yellow')
-            if len(red) >=1:
-                red = red.last()
-                minutes_played = red.minutes      
-                total_minites += minutes_played
+        base_filter &= Q(competition_season__competition__slug=competition_slug)
 
-            elif len(yellow) >= 2:
-                yellow = yellow.last()
-                minutes_played = yellow.minutes
-                total_minites += minutes_played
+    # Filter to get all the player's matches that ended in FT or FT-EX
+    matches = Match.objects.filter(
+        match_status__in=['ft', 'ft-ex']
+    ).filter(base_filter)
 
+    for match in matches:
+        minutes_played_in_match = 0
+
+        # 2. Get the player's discipline and substitution events for THIS specific match
+        is_starting = MatchLineup.objects.filter(match=match, player=player, is_starting=True)
+        sub_out = MatchSubstitution.objects.filter(match=match, player_out=player).first()
+        sub_in = MatchSubstitution.objects.filter(match=match, player_in=player).first()
+        disciplines = MatchDiscipline.objects.filter(match=match, player=player)
+
+        # 3. Apply the logic for minutes played in this single match
+        
+        # A. Player substituted out
+        if sub_out:
+            # Player started and was subbed out. Minutes = minute of substitution.
+            minutes_played_in_match = sub_out.minutes
+        
+        # B. Player gets a red card (or two yellows)
+        elif disciplines.filter(discipline_type='red').exists() or disciplines.filter(discipline_type='yellow').count() >= 2:
+            last_discipline = disciplines.order_by('minutes').last()
+            
+            # If the player was subbed in, minutes = time of red card - time of sub in.
+            if sub_in:
+                minutes_played_in_match = last_discipline.minutes - sub_in.minutes
+            # If the player started, minutes = time of red card.
             else:
-                if match.match_status == 'ft-ex':
-                    total_minites += 120
-                elif match.match_status == 'ft':
-                    total_minites += 90
+                minutes_played_in_match = last_discipline.minutes
 
-                    
-    return total_minites
+
+        # C. Player was a substitute in and finished the match
+        elif sub_in:
+            if match.match_status == 'ft-ex':
+                minutes_played_in_match = 120 - sub_in.minutes
+            else:
+                minutes_played_in_match = 90 - sub_in.minutes
+
+        # D. Player was a full-time starter
+        elif not sub_in and not sub_out and is_starting:
+            if match.match_status == 'ft-ex':
+                minutes_played_in_match = 120
+            else:
+                minutes_played_in_match = 90
+        
+        # 4. Add the minutes for this match to the total
+        total_minutes += minutes_played_in_match
+
+    return total_minutes
 
 def get_appearances_statistics(player, start_year, competition_slug):
 
@@ -73,7 +106,7 @@ def get_appearances_statistics(player, start_year, competition_slug):
         started = MatchLineup.objects.filter(player=player,
                                               is_starting=True,
                                                 match__competition_season__season__start_year=start_year,
-                                                ).values_list('id')
+                                                ).filter(Q(match__match_status='ft') | Q(match__match_status='ft-ex')).values_list('id')
         sub_on = MatchSubstitution.objects.filter(player_in=player,
                                                    match__competition_season__season__start_year=start_year,
                                                    match__competition_season__competition__slug=competition_slug).values_list('id')
@@ -90,7 +123,7 @@ def get_appearances_statistics(player, start_year, competition_slug):
     else:
         appearances = appearances_count(player, start_year, competition_slug)
         minutes = minutes_count(player, start_year, competition_slug)
-        started = MatchLineup.objects.filter(player=player, is_starting=True, match__competition_season__season__start_year=start_year).values_list('id')
+        started = MatchLineup.objects.filter(player=player, is_starting=True, match__competition_season__season__start_year=start_year).filter(Q(match__match_status='ft') | Q(match__match_status='ft-ex')).values_list('id')
         sub_on = MatchSubstitution.objects.filter(player_in=player, match__competition_season__season__start_year=start_year).values_list('id')
         sub_off = MatchSubstitution.objects.filter(player_out=player, match__competition_season__season__start_year=start_year).values_list('id')
         return {
@@ -127,24 +160,30 @@ def get_key_stas(player, start_year, competition_slug):
                                             competition_season__competition__slug=competition_slug) \
                                     .filter(Q(match_status='ft') | Q(match_status='ft-ex'))
             for match in matches:
-                match_score = MatchScore.objects.filter(match=match)
-                opponents_score = match_score.filter(
-                    Q(opponent_player_name__isnull=False, is_own_goal=False) | Q(player_score__isnull=False, is_own_goal=True)
-                )
-                if not opponents_score:
-                    total_clean_sheets += 1
+                starting_played = MatchLineup.objects.filter(player=player, match=match)
+                subbed = MatchSubstitution.objects.filter(player_in=player, match=match)
+                if starting_played or subbed:
+                    match_score = MatchScore.objects.filter(match=match)
+                    opponents_score = match_score.filter(
+                        Q(opponent_player_name__isnull=False, is_own_goal=False) | Q(player_score__isnull=False, is_own_goal=True)
+                    )
+                    if not opponents_score:
+                        total_clean_sheets += 1
 
         else:
             total_clean_sheets = 0
             matches  = Match.objects.filter(competition_season__season__start_year=start_year) \
                                     .filter(Q(match_status='ft') | Q(match_status='ft-ex'))
             for match in matches:
-                match_score = MatchScore.objects.filter(match=match)
-                opponents_score = match_score.filter(
-                    Q(opponent_player_name__isnull=False, is_own_goal=False) | Q(player_score__isnull=False, is_own_goal=True)
-                )
-                if not opponents_score:
-                    total_clean_sheets += 1
+                starting_played = MatchLineup.objects.filter(player=player, match=match)
+                subbed = MatchSubstitution.objects.filter(player_in=player, match=match)
+                if starting_played or subbed:
+                    match_score = MatchScore.objects.filter(match=match)
+                    opponents_score = match_score.filter(
+                        Q(opponent_player_name__isnull=False, is_own_goal=False) | Q(player_score__isnull=False, is_own_goal=True)
+                    )
+                    if not opponents_score:
+                        total_clean_sheets += 1
 
         return {
             'clean_sheets': total_clean_sheets
@@ -185,7 +224,7 @@ class PlayersViews(TemplateView):
         team_type = kwargs.get("team_type")
 
         if team_type:
-            players = Player.objects.filter(is_stay=True, team__team_type__name=team_type)
+            players = Player.objects.filter(is_stay=True, team__team_type__name=team_type).order_by('shirt_number')
             player_position = defaultdict(list)
             for player in players:
                 positions = player.position

@@ -18,7 +18,7 @@ class Match(models.Model):
         ('in-ex', 'กำลังแข่งขันต่อเวลาพิเศษ'),
         ('ft-ex', 'จบเกมแบบต่อเวลาพิเศษ')
     ]
-    competition_season = models.ForeignKey(CompetitionSeason, related_name="competition_matches", on_delete=models.CASCADE)
+    competition_season = models.ForeignKey(CompetitionSeason, related_name="competition_matches", on_delete=models.CASCADE, verbose_name='รายการแข่งขัน')
     home_team = ChainedForeignKey(
         CompetitionSeasonTeam,
         chained_field="competition_season",          
@@ -28,6 +28,7 @@ class Match(models.Model):
         sort=True,
         related_name="home_matches",
         on_delete=models.CASCADE,
+        verbose_name='ทีมเหย้า'
     )
     away_team = ChainedForeignKey(
         CompetitionSeasonTeam,
@@ -38,14 +39,17 @@ class Match(models.Model):
         sort=True,
         related_name="away_matches",
         on_delete=models.CASCADE,
+        verbose_name='ทีมเยือน'
     )
-    match_datetime = models.DateTimeField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
-    match_status = models.CharField(max_length=10, choices=MATCH_STATUS, default='ns')
-    match_extra_time = models.PositiveSmallIntegerField(null=True, blank=True, help_text="ถ้าไม่มีการทดเวลาไม่ต้องใส่")
-    stadium = models.CharField(max_length=100)
-    match_image = models.ImageField(null=True, blank=True, upload_to="matchs/", help_text="สามารถใส่หลังจบแมตช์ได้")
-    home_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ")
-    away_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ")
+    home_score = models.PositiveSmallIntegerField(default=0, verbose_name='สกอร์ทีมเหย้า')
+    away_score = models.PositiveSmallIntegerField(default=0, verbose_name='สกอร์ทีมเยือน')
+    match_datetime = models.DateTimeField(help_text="รูปแบบเป็น ปี/เดือน/วัน", verbose_name='วันเวลาที่แข่งขัน')
+    match_status = models.CharField(max_length=10, choices=MATCH_STATUS, default='ns', verbose_name='สถานะของแมตช์การแข่งขัน')
+    match_extra_time = models.PositiveSmallIntegerField(null=True, blank=True, help_text="ถ้าไม่มีการทดเวลาไม่ต้องใส่", verbose_name='นาทีทดเวลาพิเศษ')
+    stadium = models.CharField(max_length=100, verbose_name='สนามแข่ง')
+    match_image = models.ImageField(null=True, blank=True, upload_to="matchs/", help_text="สามารถใส่หลังจบแมตช์ได้", verbose_name='รูปบรรยากาศของแมตช์การแข่งขัน')
+    home_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ", verbose_name='สกอร์การยิงจุกโทษทีมเหย้า')
+    away_pen_score = models.CharField(max_length=10, null=True, blank=True, help_text="ใส่เมื่อมีการต่อเวลาและยิงจุดโทษ", verbose_name='สกอร์การยิงจุกโทษทีมเยือน')
 
     def __str__(self):
         formatted_date = self.match_datetime.strftime("%d-%M-%Y")
@@ -53,21 +57,21 @@ class Match(models.Model):
     
 class MatchLineup(models.Model):
     match = models.ForeignKey(Match, related_name='match_lineups', on_delete=models.CASCADE)
-    player = models.ForeignKey(Player, related_name='match_players', on_delete=models.CASCADE, null=True)
-    is_captain = models.BooleanField(default=False)
-    is_starting = models.BooleanField(default=True)
+    player = models.ForeignKey(Player, related_name='match_players', on_delete=models.CASCADE, null=True, verbose_name='นักเตะ')
+    is_captain = models.BooleanField(default=False, verbose_name='กัปตันทีม')
+    is_starting = models.BooleanField(default=True, verbose_name='ผู้เล่นตัวจริง')
 
     class Meta:
         unique_together = ('match', 'player')
-
+        
 class MatchSubstitution(models.Model):
     match = models.ForeignKey(Match, related_name='match_substitution', on_delete=models.CASCADE)
     player_in = models.ForeignKey(Player, related_name='player_in',
-                                on_delete=models.SET_NULL, null=True, blank=True)
+                                on_delete=models.SET_NULL, null=True, blank=True, verbose_name='ผู้เล่นเข้า')
     player_out = models.ForeignKey(Player, related_name='player_out',
-                                on_delete=models.SET_NULL, null=True, blank=True)
-    minutes = models.PositiveSmallIntegerField()
-    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None)
+                                on_delete=models.SET_NULL, null=True, blank=True, verbose_name='ผู้เล่นออก')
+    minutes = models.PositiveSmallIntegerField(verbose_name='นาทีที่')
+    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None, verbose_name='นาทีที่ทดเวลาพิเศษ')
 
     class Meta:
         unique_together = ('player_in', 'player_out')
@@ -75,16 +79,15 @@ class MatchSubstitution(models.Model):
 class MatchScore(models.Model):
     match = models.ForeignKey(Match, related_name='match_score', on_delete=models.CASCADE)
     player_score = models.ForeignKey(Player, on_delete=models.SET_NULL, related_name='player_score',
-                                    null=True, blank=True)
+                                    null=True, blank=True, verbose_name='ผู้เล่นที่ทำประตู')
 
     player_assist = models.ForeignKey(Player, on_delete=models.SET_NULL, related_name='player_assist',
-                                       null=True, blank=True)
-    minutes = models.PositiveSmallIntegerField()
-    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None)
+                                       null=True, blank=True, verbose_name='ผู้เล่นที่แอสซิส')
+    minutes = models.PositiveSmallIntegerField(verbose_name='นาทีที่')
+    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None, verbose_name='นาทีที่ทดเวลาพืเศษ')
     opponent_player_name = models.CharField(null=True, blank=True, max_length=100,
-                                            help_text="ใส่ข้อมูล(ชื่อจริง.นามสกุล) เช่น Supakrit.P")
-    is_own_goal = models.BooleanField(default=False)
-
+                                            help_text="ใส่ข้อมูล(ชื่อจริง.นามสกุล) เช่น Supakrit.P", verbose_name='ชื่อนักเตะฝ่ายตรงข้าม')
+    is_own_goal = models.BooleanField(default=False, verbose_name='own goal')
 
 class MatchDiscipline(models.Model):
     DISCIPLINE_TYPE = [
@@ -92,7 +95,7 @@ class MatchDiscipline(models.Model):
         ('red', 'Red')
     ]
     match = models.ForeignKey(Match, related_name='match_discipline', on_delete=models.CASCADE)
-    player = models.ForeignKey(Player, on_delete=models.SET_NULL, null=True, blank=True)
-    discipline_type = models.CharField(max_length=10, choices=DISCIPLINE_TYPE)
-    minutes = models.PositiveSmallIntegerField()
-    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None)
+    player = models.ForeignKey(Player, on_delete=models.SET_NULL, null=True, blank=True, verbose_name='นักเตะ')
+    discipline_type = models.CharField(max_length=10, choices=DISCIPLINE_TYPE, verbose_name='ประเภทของการคาดโทษ')
+    minutes = models.PositiveSmallIntegerField(verbose_name='นาทีที่')
+    extra_time = models.PositiveSmallIntegerField(null=True, blank=True, default=None, verbose_name='นาทีที่ทดเวลาพิเสษ')

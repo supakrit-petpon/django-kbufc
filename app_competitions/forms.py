@@ -74,14 +74,6 @@ class CompetitionSeasonInlineFormset(forms.BaseInlineFormSet):
         return cleaned_data
         
 class SeasonForm(forms.ModelForm):
-    class Meta:
-        fields = ['name', 'start_year', 'end_year']
-        labels = {
-            'name': 'ชื่อฤดูกาล',
-            'start_year': 'ปีที่เรื่ม',
-            'end_year': 'ปีที่สิ้นสุด',
-        }
-
     def clean(self):
         cleaned_data = super().clean()
 
@@ -105,16 +97,6 @@ class SeasonForm(forms.ModelForm):
                 self.add_error('end_year', forms.ValidationError('ไม่สามารถเพิ่มปีที่สิ้นสุดซ้ำได้'))
 
 class CompetitionForm(forms.ModelForm):
-
-    class Meta:
-        model = Competition
-        fields = ['name', 'logo_image', 'team_type']
-        labels = {
-            'name': 'ชื่อรายการแข่งขัน',
-            'logo_image': 'โลโก้ของรายการแข่งขัน',
-            'team_type': 'ประเภททีม',
-        }
-
     def clean(self):
         cleaned_data =  super().clean()
 

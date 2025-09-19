@@ -43,23 +43,6 @@ def check_subbed_out_or_subbed_in(match, *players, minutes, form, error_message,
                 form.add_error(form_fields[i], error_message["subbed_in"])
 
 class MatchForm(forms.ModelForm):
-
-    class Meta:
-        model = Match
-        fields = ['competition_season', 'home_team', 'away_team', 'match_datetime', 'match_status', 'match_image', 'stadium', 'home_pen_score', 'away_pen_score']
-        labels = {
-            'competition_season': 'ชื่อรายการแข่งขัน',
-            'home_team': 'ทีมเหย้า',
-            'away_team': 'ทีมเยือน',
-            'match_datetime': 'วันเวลาที่แข่งขัน',
-            'match_status': 'สถานะของแมตช์การแข่งขัน',
-            'match_image': 'รูปแมตช์การแข่งขัน',
-            'stadium': 'สนามแข่ง',
-            'home_pen_score': 'สกอร์ของการยิงจุดโทษทีมเหย้า',
-            'away_pen_score': 'สกอร์ของการยิงจุดโทษทีมเยือน',
-        }
-
-
     def clean(self):
         cleaned_data = super().clean()
         home_team = cleaned_data.get("home_team")
@@ -85,47 +68,6 @@ class MatchForm(forms.ModelForm):
 
         return cleaned_data
 
-class MatchSubsitutionForm(forms.ModelForm):
-    class Meta:
-        fields = ['player_in', 'player_out', 'minutes', 'extra_time']
-        labels = {
-            'player_in': 'ผู้เล่นเข้า', 
-            'player_out': 'ผู้เล่นออก', 
-            'minutes': 'นาที', 
-            'extra_time': 'ทดเวลาพิเศษ',
-        }
-
-class MatchLineUpForm(forms.ModelForm):
-    class Meta:
-        fields = ['player', 'is_captain', 'is_starting']
-        labels = {
-            'player': 'นักเตะ', 
-            'is_captain': 'กัปตันทีม', 
-            'is_starting': 'ตัวจริง'
-        }
-
-class MatchDisciplineForm(forms.ModelForm):
-    class Meta:
-        fields = ['player', 'discipline_type', 'minutes', 'extra_time']
-        labels = {
-            'player': 'นักเตะ', 
-            'discipline_type': 'ประเภทของการคาดโทษ', 
-            'minutes': 'นาที', 
-            'extra_time': 'ทดเวลาพิเศษ',
-        }
-
-class MatchScoreForm(forms.ModelForm):
-    class Meta:
-        fields = ['player_score', 'player_assist', 'minutes', 'extra_time', 'opponent_player_name', 'is_own_goal']
-        labels = {
-            'player_score': 'นักเตะที่ทำประตู', 
-            'player_assist': 'นักเตะที่แอสซิส', 
-            'minutes': 'นาที', 
-            'extra_time': 'ทดเวลาพิเศษ',
-            'opponent_player_name': 'ชื่อนักเตะทีมตรงข้าม',
-            'is_own_goal': 'own goal'
-        }
-
 class MatchLineupInlineFormset(forms.BaseInlineFormSet):
     def clean(self):
         def common_validation(forms, players, match):
@@ -138,12 +80,12 @@ class MatchLineupInlineFormset(forms.BaseInlineFormSet):
                 is_starting = form.cleaned_data.get('is_starting')
                 if player.position == 'goalkeepers' and is_starting == True:
                     goalkeeppers_list.append(player)
-                if len(goalkeeppers_list) > 1 :
-                    form.add_error('player', 'ไม่สามารถมีผู้รักษาประตูเป็นตัวจริงได้มากกว่า 1 คน')
-                    break
-                elif len(goalkeeppers_list) < 1 :
-                    form.add_error('player', 'ต้องส่งผู้รักษาประตูลงเป็นตัวจริง 1 คน')
-                    break
+
+            if len(goalkeeppers_list) > 1 :
+                raise ValidationError("ไม่สามารถมีผู้รักษาประตูเป็นตัวจริงได้มากกว่า 1 คน")
+                
+            elif len(goalkeeppers_list) < 1 :
+                raise ValidationError("ต้องส่งผู้รักษาประตูลงเป็นตัวจริง 1 คน")
 
 
             is_starting_list = [form.cleaned_data.get("is_starting") for form in forms]
@@ -243,33 +185,33 @@ class MatchDisciplineFormset(forms.BaseInlineFormSet):
                     raise ValidationError(f"{player} มีใบเหลืองครบ 2 ใบแล้ว ไม่สามารถโดนใบแดงได้")
         
             # ไม่สามารถโดนแเดงก่อนเปลี่ยนตัวออกได้
-            for player in exist_form:
-                if player['card'] == 'red':
-                    for form_field in ['player_out', 'player_in']:
-                        if form_field == 'player_out':
-                            player_sub = MatchSubstitution.objects.filter(match=match, player_out=player['player']).values_list('player_out', 'minutes')
-                        else:
-                            player_sub = MatchSubstitution.objects.filter(match=match, player_in=player['player']).values_list('player_in', 'minutes')
-                        if player_sub.count() > 0:
-                            for (_, subbed_minutes) in player_sub:
-                                if minutes < subbed_minutes:
-                                    form.add_error('player', f'{player['player']} ไม่สามารถโดนใบแดงก่อนการเปลี่ยนตัวออกหรือเข้าได้')
+            # for player in exist_form:
+            #     if player['card'] == 'red':
+            #         for form_field in ['player_out', 'player_in']:
+            #             if form_field == 'player_out':
+            #                 player_sub = MatchSubstitution.objects.filter(match=match, player_out=player['player']).values_list('player_out', 'minutes')
+            #             else:
+            #                 player_sub = MatchSubstitution.objects.filter(match=match, player_in=player['player']).values_list('player_in', 'minutes')
+            #             if player_sub.count() > 0:
+            #                 for (_, subbed_minutes) in player_sub:
+            #                     if minutes < subbed_minutes:
+            #                         form.add_error('player', f'{player['player']} ไม่สามารถโดนใบแดงก่อนการเปลี่ยนตัวออกหรือเข้าได้')
 
-                if player['card'] == 'yellow':                    
-                    for form_field in ['player_out', 'player_in']:
-                        if form_field == 'player_out':
-                            player_sub = MatchSubstitution.objects.filter(match=match, player_out=player['player']).values_list('player_out', 'minutes')
-                        else:
-                            player_sub = MatchSubstitution.objects.filter(match=match, player_in=player['player']).values_list('player_in', 'minutes')
-                        for _, subbed_minutes in player_sub:
-                            exist_yellow_card = MatchDiscipline.objects.filter(match=match, player=player['player']).values_list('player')
-                            if exist_yellow_card.count() > 0:
-                                if minutes < subbed_minutes and len(exist_yellow_card) >= 1:
-                                    form.add_error('player', f'{player['player']} ไม่สามารถโดน 2 ใบเหลืองก่อนการเปลี่ยนออกหรือเข้าได้')      
-                            else:
-                                exist_yellow_card = [count for (player, card), count in card_counts.items() if card == "yellow"]
-                                if minutes < subbed_minutes and exist_yellow_card[0] >= 2:
-                                    form.add_error('player', f'{player['player']} ไม่สามารถโดน 2 ใบเหลืองก่อนการเปลี่ยนออกหรือเข้าได้')
+            #     if player['card'] == 'yellow':
+            #         for form_field in ['player_out', 'player_in']:
+            #             if form_field == 'player_out':
+            #                 player_sub = MatchSubstitution.objects.filter(match=match, player_out=player['player']).values_list('player_out', 'minutes')
+            #             else:
+            #                 player_sub = MatchSubstitution.objects.filter(match=match, player_in=player['player']).values_list('player_in', 'minutes')
+            #             for _, subbed_minutes in player_sub:
+            #                 exist_yellow_card = MatchDiscipline.objects.filter(match=match, player=player['player']).values_list('player')
+            #                 if exist_yellow_card.count() > 0:
+            #                     if minutes < subbed_minutes and len(exist_yellow_card) >= 1:
+            #                         form.add_error('player', f'{player['player']} ไม่สามารถโดน 2 ใบเหลืองก่อนการเปลี่ยนออกหรือเข้าได้')      
+            #                 else:
+            #                     exist_yellow_card = [count for (player, card), count in card_counts.items() if card == "yellow"]
+            #                     if minutes < subbed_minutes and exist_yellow_card[0] >= 2:
+            #                         form.add_error('player', f'{player['player']} ไม่สามารถโดน 2 ใบเหลืองก่อนการเปลี่ยนออกหรือเข้าได้')
 
         #ถ้าแมตช์ยังไม่เริ่มแต่ เพิ่มการคาดโทษ
         elif match.match_status == "ns" and self.forms != []:

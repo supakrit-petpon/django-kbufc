@@ -1,6 +1,7 @@
 from app_competitions.models import Season
 from datetime import datetime
 
+from app_general.models import Sponsor
 from app_teams.models import TeamType
 
 def latest_season_context(request):
@@ -24,3 +25,8 @@ def team_type_context(request):
     return {
         'TEAM_TYPES': team_type
     }
+
+def sponsor_context(request):
+    sponsor = Sponsor.objects.filter(is_support=True)
+
+    return {'SPONSORS': sponsor}

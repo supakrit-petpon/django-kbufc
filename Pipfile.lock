@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "90bb3a5d1197f4977667a5dcc19dfe8d306c6eea7f37701d3090ced8a5c6f9c2"
+            "sha256": "11e65230754136fe51af25100c7973d24d38b7c0b3302c5dfafaea817d7120dd"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -26,12 +26,29 @@
         },
         "django": {
             "hashes": [
-                "sha256:0745b25681b129a77aae3d4f6549b62d3913d74407831abaa0d9021a03954bae",
-                "sha256:2b2ada0ee8a5ff743a40e2b9820d1f8e24c11bac9ae6469cd548f0057ea6ddcd"
+                "sha256:60549579b1174a304b77e24a93d8d9fafe6b6c03ac16311f3e25918ea5a20058",
+                "sha256:da5e00372763193d73cecbf71084a3848458cecf4cee36b9a1e8d318d114a87b"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==5.2.5"
+            "version": "==5.2.6"
+        },
+        "django-daisy": {
+            "hashes": [
+                "sha256:4ad7fbe5197b5d50343e12675cf51f22e07d78f1a357617addeb804dd7ffa517",
+                "sha256:96caa16e050d1f50e13947ec090e3562fad974cb6ac69aab90a4fb14c6e426fb"
+            ],
+            "index": "pypi",
+            "version": "==1.1.1"
+        },
+        "django-smart-selects": {
+            "hashes": [
+                "sha256:08c774d96285e6d169043cd548860d74d085be8d349c42437232c42bc43cd79a",
+                "sha256:c8116718ecf2d0d0fd4cd1e52c26d2dcc586e25319aa65af7af2d51a1012df3a"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.8'",
+            "version": "==1.7.2"
         },
         "mysql-connector-python": {
             "hashes": [
@@ -369,12 +386,11 @@
         },
         "django": {
             "hashes": [
-                "sha256:0745b25681b129a77aae3d4f6549b62d3913d74407831abaa0d9021a03954bae",
-                "sha256:2b2ada0ee8a5ff743a40e2b9820d1f8e24c11bac9ae6469cd548f0057ea6ddcd"
+                "sha256:60549579b1174a304b77e24a93d8d9fafe6b6c03ac16311f3e25918ea5a20058",
+                "sha256:da5e00372763193d73cecbf71084a3848458cecf4cee36b9a1e8d318d114a87b"
             ],
-            "index": "pypi",
             "markers": "python_version >= '3.10'",
-            "version": "==5.2.5"
+            "version": "==5.2.6"
         },
         "django-smart-selects": {
             "hashes": [

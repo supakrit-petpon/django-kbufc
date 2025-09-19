@@ -14,7 +14,7 @@
     </div>
 </section>
 {% endif %}
-<section class="container-fluid container-md py-5 px-5">
+<main class="container-fluid container-md py-5 px-5">
     <div class="match-content content-container content-container-narrow d-flex flex-column justify-content-center align-items-center">
         <p>{{match.competition_season.competition.name}}</p>
         <h6>{{match.match_datetime|date:"l d F Y"}}</h6>
@@ -26,42 +26,34 @@
                 <div class="match-team-logo mb-2">
                     <img src="{{match.home_team.team.logo_image.url}}" class="">
                 </div>
-                <p class="fs-4">{{match.home_team.team.acronym}}</p>
+                <p class="fs-1">{{match.home_team.team.acronym}}</p>
             </div> 
             <div class="match-score-container d-flex justify-content-center align-items-center">
-                {% if "kasem" in match.home_team.team.name|lower %}
-                {% comment %} kasem is home {% endcomment %}
-                <p class="mx-4">{{our_score}}</p>
+                <p class="mx-4">{{match.home_score}}</p>
                 <p class="">-</p>
-                <p class="mx-4">{{opponents_score}}</p>
-                {% else %}
-                {% comment %} kasem is away {% endcomment %}
-                <p class="mx-4">{{opponents_score}}</p>
-                <p class="">-</p>
-                <p class="mx-4">{{our_score}}</p>
-                {% endif %}
+                <p class="mx-4">{{match.away_score}}</p>
             </div>
             <div class="team-info-content d-flex flex-column text-center">
                 <div class="match-team-logo mb-2">
                     <img src="{{match.away_team.team.logo_image.url}}" class="">
                 </div>
-                <p class="fs-4">{{match.away_team.team.acronym}}</p>
+                <p class="fs-1">{{match.away_team.team.acronym}}</p>
             </div>
         </div>
-        <div class="match-score-info-section d-flex justify-content-center w-100 gap-5 mb-3">
-            {% if "kasem" in match.home_team.team.name|lower %}
+        <div class="match-score-info-section d-flex justify-content-center w-100  mb-3">
+            {% if "KASEM" in match.home_team.team.name %}
             <div class="match-score-player d-flex flex-column gap-1">
                 {% for score in our_score_list %}
                     {% if score.player_score %}
                     <div class="player-score d-flex justify-content-end align-align-items-center w-100">
-                        <span class="m-0 text-end">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</span>
+                        <p class="m-0 text-end">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</p>
                         <span class="material-symbols-outlined ms-3">
                             sports_and_outdoors
                         </span>
                     </div>   
                     {% else %}
                     <div class="player-score d-flex justify-content-end align-align-items-center w-100">
-                        <span class="m-0 text-end">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</span>
+                        <p class="m-0 text-end">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</p>
                         <span class="material-symbols-outlined ms-3">
                             sports_and_outdoors
                         </span>
@@ -78,14 +70,14 @@
                         <span class="material-symbols-outlined me-3">
                             sports_and_outdoors
                         </span>
-                        <span class="m-0 text-start">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</span>
+                        <p class="m-0 text-start">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</p>
                     </div>   
                     {% else %}
                     <div class="player-score d-flex align-align-items-center w-100">
                         <span class="material-symbols-outlined me-3">
                             sports_and_outdoors
                         </span>
-                        <span class="m-0 text-start">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</span>
+                        <p class="m-0 text-start">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</p>
                     </div>
                     {% endif %}
                 {%empty%}
@@ -97,14 +89,14 @@
                 {% for score in opponents_score_list %}
                     {% if score.player_score %}
                     <div class="player-score d-flex justify-content-end align-align-items-center w-100">
-                        <span class="m-0 text-end">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</span>
+                        <p class="m-0 text-end">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</p>
                         <span class="material-symbols-outlined ms-3">
                             sports_and_outdoors
                         </span>
                     </div>
                     {% else %}
                     <div class="player-score d-flex justify-content-end align-align-items-center w-100">
-                        <span class="m-0 text-end">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</span>
+                        <p class="m-0 text-end">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</p>
                         <span class="material-symbols-outlined ms-3">
                             sports_and_outdoors
                         </span>
@@ -121,14 +113,14 @@
                         <span class="material-symbols-outlined me-3">
                             sports_and_outdoors
                         </span>
-                        <span class="m-0 text-start">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</span>
+                        <p class="m-0 text-start">{{score.player_score.first_name|upper}}.{{score.player_score.last_name|first|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %}</p>
                     </div>
                     {% else %}
                     <div class="player-score d-flex align-align-items-center">
                         <span class="material-symbols-outlined me-3">
                             sports_and_outdoors
                         </span>
-                        <span class="m-0 text-start">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</span>
+                        <p class="m-0 text-start">{{score.opponent_player_name|upper}} {{score.minutes}}{% if score.extra_time %}+{{score.extra_time}}{% endif %} (og)</p>
                     </div>
                     {% endif %}
                 {%empty%}
@@ -149,24 +141,24 @@
             <p class="m-0">{{match.stadium|upper}}</p>
         </div>
     </div>
-</section>
-<section class="content-section lineup-content-section py-5 px-5">
-    <div class="content-container content-container-narrow d-flex justify-content-center align-items-start gap-5">
+</main>
+<section class="content-section lineup-content-section">
+    <div class="content-container d-flex justify-content-center align-items-start gap-3 gap-sm-5">
         <div class="lineups-section d-flex flex-column">
-            <p class="item-title lineups-sub-title position-relative fs-4">LINE UPS</p>
+            <p class="item-title lineups-sub-title position-relative ms-3">LINE UPS</p>
                 {% for player in starting %}
-                <div class="player-lineups d-flex justify-content-start align-items-center mb-3">
+                <div class="player-lineups d-flex justify-content-start align-items-center py-2">
                     <div class="player-profile me-3 position-relative" 
-                    style="--bg-url: url('{% if player.player.profile_image %}{{player.player.profile_image.url}}{% else %}{% static "app_general/unknown_player.png" %}{% endif %}');">
+                        style="--bg-url: url('{% if player.player.profile_image %}{{player.player.profile_image.url}}{% else %}{% static "app_general/images/unknown_player.png" %}{% endif %}');">
                         {% if player.is_captain == True %}
-                        <div class="is-captain">
-                            <span class="material-symbols-outlined text-white fs-6">copyright</span>
-                        </div>
+                            <div class="is-captain">
+                                <span class="material-symbols-outlined text-white fs-6">copyright</span>
+                            </div>
                         {% endif %}
                         {% for sub in player_substitution %}
                             {% if sub.player_out == player.player %}
                             <div class="sub-out d-flex justify-content-center align-items-center gap-1">
-                                <img src="{% static "app_general/sub_out.png" %}">
+                                <img src="{% static "app_general/icons/sub_out.png" %}">
                                 <p class="text-white m-0">{{sub.minutes}}</p>
                             </div>
                             {% endif %}
@@ -180,27 +172,27 @@
                             <div class="yellow-card"></div>
                         {% endif %}
                     </div>
-                    <div class="d-flex flex-column  justify-content-center align-items-start">
-                        <p class="text-white text-start m-0">{{player.player.first_name|upper}}.{{player.player.last_name|first|upper}} <strong>{{player.player.shirt_number}}</strong></p>
+                    <div class="d-flex flex-column justify-content-center align-items-start">
+                        <p class="player text-white text-start m-0">{{player.player.first_name|upper}}.{{player.player.last_name|first|upper}} <strong>{{player.player.shirt_number}}</strong>{% if player.player.position == 'goalkeepers' %} (GK){% endif %}</p>
                         {% for sub in player_substitution %}
-                        {% if sub.player_out == player.player %}
-                            <p class="player_in text-grey m-0">{{sub.player_in.first_name|upper}}.{{sub.player_in.last_name|first|upper}} {{sub.player_in.shirt_number}}</p>
-                        {% endif %}
+                            {% if sub.player_out == player.player %}
+                                <p class="player_in m-0">{{sub.player_in.first_name|upper}}.{{sub.player_in.last_name|first|upper}} {{sub.player_in.shirt_number}}</p>
+                            {% endif %}
                         {% endfor %}
                     </div>
                 </div>
                 {% endfor %}
         </div>
         <div class="substitutions-section d-flex flex-column">
-                <p class="item-title lineups-sub-title position-relative fs-4">SUBSTITUTES</p>
+                <p class="item-title substitutions-sub-title position-relative ms-3">SUBSTITUTES</p>
                 {% for player in substitutes %}
-                <div class="player-lineups d-flex justify-content-start align-items-center mb-3">
+                <div class="player-substitution d-flex justify-content-start align-items-center py-2">
                     <div class="player-profile me-3" 
-                    style="--bg-url: url('{% if player.player.profile_image %}{{player.player.profile_image.url}}{% else %}{% static "app_general/unknown_player.png" %}{% endif %}');">
+                    style="--bg-url: url('{% if player.player.profile_image %}{{player.player.profile_image.url}}{% else %}{% static "app_general/images/unknown_player.png" %}{% endif %}');">
                         {% for sub in player_substitution %}
                             {% if sub.player_in == player.player %}
                             <div class="sub-in d-flex justify-content-center align-items-center gap-1">
-                                <img src="{% static "app_general/sub_in.png" %}">
+                                <img src="{% static "app_general/icons/sub_in.png" %}">
                                 <p class="text-white m-0">{{sub.minutes}}</p>
                             </div>
                             {% endif %}
@@ -215,7 +207,7 @@
                         {% endif %}
                     </div>
                     <div class="d-flex flex-column  justify-content-center align-items-start">
-                        <p class="text-white text-start m-0">{{player.player.first_name|upper}}.{{player.player.last_name|first|upper}} <strong>{{player.player.shirt_number}}</strong></p>
+                        <p class="player text-white text-start m-0">{{player.player.first_name|upper}}.{{player.player.last_name|first|upper}} <strong>{{player.player.shirt_number}}</strong>{% if player.player.position == 'goalkeepers' %} (GK){% endif %}</p>
                         {% for sub in player_substitution %}
                             {% if sub.player_in == player.player %}
                                 <p class="player_out text-grey m-0">{{sub.player_out.first_name|upper}}.{{sub.player_out.last_name|first|upper}} {{sub.player_out.shirt_number}}</p>

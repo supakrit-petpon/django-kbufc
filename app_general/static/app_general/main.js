@@ -175,3 +175,16 @@ document.addEventListener('DOMContentLoaded', () =>{
     });
   }
 })
+
+// สร้าง instance ของ Swiper
+const swiper = new Swiper(".swiper", {
+  // ตั้งค่าที่ต้องการ (Options)
+  direction: "horizontal", // ทิศทางการสไลด์: 'horizontal' หรือ 'vertical'
+  loop: false, // สไลด์แบบวนซ้ำ
+  slidesPerView: 1.1,
+
+  breakpoints: {
+    768: { slidesPerView: 2.1 },
+    992: { slidesPerView: 3.1 },
+  },
+});

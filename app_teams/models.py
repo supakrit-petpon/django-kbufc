@@ -3,7 +3,7 @@ from django.utils.text import slugify
 
 # Create your models here.
 class TeamType(models.Model):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=50, verbose_name='ประเภททีม')
     slug = models.SlugField(unique=False, blank=True, null=True)
 
     class Meta:
@@ -22,14 +22,15 @@ class Team(models.Model):
         ('men', 'MEN'),
         ('woman', 'WOMAN'),
     ]
-    name = models.CharField(max_length=60)
+    name = models.CharField(max_length=60, verbose_name='ชื่อทีม')
     logo_image = models.ImageField(
         upload_to="teams_logo/",
         blank=True,
-        null=True
+        null=True,
+        verbose_name='โลโก้ทีม'
     )
-    acronym = models.CharField(max_length=30)
-    team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE)
+    acronym = models.CharField(max_length=30, verbose_name='ชื่อย่อทีม')
+    team_type = models.ForeignKey(TeamType, on_delete=models.CASCADE, verbose_name='ประเภททีม')
 
     class Meta:
         verbose_name = 'ทีม'
@@ -56,20 +57,18 @@ class Player(models.Model):
         ('forwards', 'Forwards'),
     ]
     slug = models.SlugField(unique=False, blank=True, null=True)
-    first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
-    nationality = models.CharField(max_length=30)
-    gender = models.CharField(max_length=5, choices=GENDER, default='men')
-    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
-    shirt_number = models.IntegerField()
-    joined_date = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
-    position = models.CharField(max_length=20, choices=POSITION)
-    personal_info = models.TextField()
-    profile_image = models.ImageField(blank=True, null=True, upload_to="players/profile/")
-    details_image1 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
-    # details_image2 = models.ImageField(blank=True, null=True, upload_to="players/details_images/")
-    is_stay = models.BooleanField(default=True)
-    team = models.ForeignKey(Team, on_delete=models.CASCADE)
+    first_name = models.CharField(max_length=50, verbose_name='ชื่อจริง')
+    last_name = models.CharField(max_length=50, verbose_name='นามสกุล')
+    nationality = models.CharField(max_length=30, verbose_name='สัญชาติ')
+    gender = models.CharField(max_length=5, choices=GENDER, default='men', verbose_name='เพศ')
+    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน", verbose_name='วันเดือนปีเกิด')
+    shirt_number = models.IntegerField(verbose_name='เบอร์เสื้อ')
+    joined_date = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน", verbose_name='วันที่เข้วร่วมทีม')
+    position = models.CharField(max_length=20, choices=POSITION, verbose_name='ตำแหน่ง')
+    profile_image = models.ImageField(blank=True, null=True, upload_to="players/profile/", verbose_name='รูปโปรไฟล์')
+    details_image1 = models.ImageField(blank=True, null=True, upload_to="players/details_images/", verbose_name='รูปรายละเอียดนักเตะ')
+    is_stay = models.BooleanField(default=True, verbose_name='อยู่กับทีม')
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, verbose_name='ทีม')
 
     class Meta:
         verbose_name = 'นักเตะ'
@@ -93,20 +92,18 @@ class Staff(models.Model):
         ('woman', 'WOMAN'),
     ]
     slug = models.SlugField(unique=False, blank=True, null=True)
-    first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
-    nationality = models.CharField(max_length=30)
-    gender = models.CharField(max_length=5, choices=GENDER, default='men')
-    position = models.CharField(max_length=20)
-    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน")
-    personal_info = models.TextField()
-    profile_image = models.ImageField(null=True, blank=True, upload_to="staffs/profile/")
-    details_image1 = models.ImageField(null=True, blank=True, upload_to="staffs/details_images/")
-    details_image2 = models.ImageField(null=True, blank=True, upload_to="staffs/details_images/")
-    is_stay = models.BooleanField(default=True)
+    first_name = models.CharField(max_length=50, verbose_name='ชื่อจริง')
+    last_name = models.CharField(max_length=50, verbose_name='นามสกุล')
+    nationality = models.CharField(max_length=30, verbose_name='สัญชาติ')
+    gender = models.CharField(max_length=5, choices=GENDER, default='men', verbose_name='เพศ')
+    position = models.CharField(max_length=20, verbose_name='ตำแหน่ง') 
+    date_of_birth = models.DateField(help_text="รูปแบบเป็น ปี/เดือน/วัน", verbose_name='วันเดือนปีเกิด')
+    profile_image = models.ImageField(null=True, blank=True, upload_to="staffs/profile/", verbose_name='รูปโปรไฟล์')
+    details_image1 = models.ImageField(null=True, blank=True, upload_to="staffs/details_images/", verbose_name='รูปรายละเอียดสต้าฟ')
+    is_stay = models.BooleanField(default=True, verbose_name='อยู่กับทีม')
     
     #relationship
-    team = models.ForeignKey(Team, on_delete=models.CASCADE)
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, verbose_name='ทีม')
 
     class Meta:
         verbose_name = 'สต๊าฟ'

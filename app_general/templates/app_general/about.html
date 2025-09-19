@@ -1,0 +1,20 @@
+{% extends 'app_general/components/base.html' %}
+{% load static %}
+{% block site_title %}ABOUT{% endblock %}
+{% block content %}
+<main>
+   <section class="container-fluid p-0">
+        <div class="about-content d-flex flex-column-reverse flex-lg-row">
+            <article class="d-flex flex-column justify-content-center p-5">
+                <h1 class="m-0 text-white text-start">KASEM BUNDIT UNIVERSITY FC</h1>
+                <h2 class="text-white">ABOUT AS</h2>
+                <p class="about-text">Kasem Bundit University Football Club is a Thai football club based on Rom Klao Road, Min Buri, Bangkok. Representing the football team of Kasem Bundit University, the club currently competes in Thai League 3, Central Region.</p>
+                <p class="about-text">The club was the runner-up in the 2012 King's Trophy Division B, losing to Rajpracha Sports Club in the final on penalties. The club has competed in the professional league since the 2012 season.</p>
+            </article>
+            <div class="wrapper">
+                <img src="{% static "app_general/images/stadium.jpg" %}">
+            </div>
+        </div>
+   </section>
+</main>
+{% endblock %}

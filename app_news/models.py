@@ -10,7 +10,7 @@ class News(models.Model):
     class Meta:
         verbose_name = "ข่าวสาร"
 
-    title = models.CharField(max_length=50,)
+    title = models.CharField(max_length=50)
     sub_title = models.CharField(max_length=100)
     description = models.TextField()
     image = models.ImageField(
